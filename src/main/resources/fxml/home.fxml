@@ -48,8 +48,8 @@
                 <content>
                     <VBox spacing="18">
                         <padding><Insets top="28" right="28" bottom="28" left="28"/></padding>
-                        <Label text="ESPACE DE TRAVAIL" styleClass="eyebrow"/>
-                        <VBox spacing="12" styleClass="surface-card">
+                        <fx:include fx:id="dashboardView" source="dashboard.fxml"/>
+                        <VBox fx:id="placeholderView" spacing="12" styleClass="surface-card">
                             <Label fx:id="contentTitle" wrapText="true" styleClass="heading"/>
                             <Label fx:id="contentDescription" wrapText="true" styleClass="body-copy"/>
                             <Label text="Mode démonstration · Base de données non connectée" wrapText="true" styleClass="status-pill"/>
