@@ -38,6 +38,8 @@ public final class HomeController {
     private final CatalogService catalog = CatalogService.demo();
     @FXML private DashboardController dashboardViewController;
     @FXML private CatalogController catalogViewController;
+    @FXML private VBox suppliersView;
+    @FXML private SupplierController suppliersViewController;
     @FXML private VBox catalogView;
     @FXML private VBox dashboardView;
     @FXML private VBox placeholderView;
@@ -47,6 +49,7 @@ public final class HomeController {
     @FXML
     private void initialize() {
         catalogViewController.configure(catalog);
+        suppliersViewController.configure(catalog);
         navigation.selectedToggleProperty().addListener((observable, previous, selected) -> {
             if (selected == null) {
                 if (previous != null) navigation.selectToggle(previous);
@@ -65,8 +68,12 @@ public final class HomeController {
         boolean catalogPage = page.equals("Produits") || page.equals("Catégories");
         catalogView.setVisible(catalogPage);
         catalogView.setManaged(catalogPage);
-        placeholderView.setVisible(!dashboard && !catalogPage);
-        placeholderView.setManaged(!dashboard && !catalogPage);
+        boolean suppliersPage = page.equals("Fournisseurs");
+        suppliersView.setVisible(suppliersPage);
+        suppliersView.setManaged(suppliersPage);
+        if (suppliersPage) suppliersViewController.refresh();
+        placeholderView.setVisible(!dashboard && !catalogPage && !suppliersPage);
+        placeholderView.setManaged(!dashboard && !catalogPage && !suppliersPage);
         if (dashboard) dashboardViewController.refresh(catalog.snapshot());
         if (catalogPage) catalogViewController.showCategories(page.equals("Catégories"));
         pageTitle.setText(page);

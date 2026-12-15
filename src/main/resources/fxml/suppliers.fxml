@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<VBox xmlns:fx="http://javafx.com/fxml/1" fx:controller="ma.emsi.stockflow.controller.SupplierController" spacing="14">
+    <Label text="Données de démonstration · modifications temporaires" styleClass="status-pill" wrapText="true"/>
+    <VBox styleClass="surface-card" spacing="10">
+        <Label text="Répertoire des fournisseurs" styleClass="section-title"/>
+        <TextField fx:id="searchField" promptText="Rechercher un fournisseur…" styleClass="form-field" maxWidth="400"/>
+        <TableView fx:id="supplierTable" prefHeight="230"/>
+        <FlowPane hgap="8" vgap="8">
+            <Button text="+ Nouveau" onAction="#newSupplier" styleClass="primary-button"/>
+            <Button text="Modifier" onAction="#editSupplier" styleClass="secondary-button"/>
+            <Button text="Supprimer" onAction="#deleteSupplier" styleClass="secondary-button"/>
+        </FlowPane>
+    </VBox>
+    <VBox styleClass="surface-card" spacing="10">
+        <Label text="Fiche fournisseur" styleClass="section-title"/>
+        <TilePane prefColumns="2" prefTileWidth="235" hgap="12" vgap="12">
+            <VBox spacing="5"><Label text="Nom / Société" styleClass="field-label"/><TextField fx:id="supplierName" styleClass="form-field"/></VBox>
+            <VBox spacing="5"><Label text="Contact" styleClass="field-label"/><TextField fx:id="contactField" styleClass="form-field"/></VBox>
+            <VBox spacing="5"><Label text="Téléphone" styleClass="field-label"/><TextField fx:id="phoneField" styleClass="form-field"/></VBox>
+            <VBox spacing="5"><Label text="E-mail" styleClass="field-label"/><TextField fx:id="emailField" styleClass="form-field"/></VBox>
+            <VBox spacing="5"><Label text="Ville" styleClass="field-label"/><TextField fx:id="cityField" styleClass="form-field"/></VBox>
+        </TilePane>
+        <Button text="Enregistrer" onAction="#saveSupplier" styleClass="primary-button"/>
+    </VBox>
+    <VBox styleClass="surface-card" spacing="10">
+        <Label text="Associer un produit" styleClass="section-title"/>
+        <Label text="Sélectionnez un fournisseur dans le tableau, puis un produit." styleClass="muted" wrapText="true"/>
+        <ComboBox fx:id="productChoice" promptText="Choisir un produit" maxWidth="Infinity"/>
+        <Label fx:id="associationLabel" wrapText="true" styleClass="body-copy"/>
+        <FlowPane hgap="8" vgap="8">
+            <Button text="Associer" onAction="#assignProduct" styleClass="primary-button"/>
+            <Button text="Retirer l’association" onAction="#unassignProduct" styleClass="secondary-button"/>
+        </FlowPane>
+    </VBox>
+    <Label fx:id="message" wrapText="true" styleClass="body-copy"/>
+</VBox>
