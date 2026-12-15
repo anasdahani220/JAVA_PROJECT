@@ -62,9 +62,9 @@ public final class CatalogController {
         if (service == null) return;
         String filter = categoryFilter.getValue(), selected = categoryField.getValue();
         categoryFilter.setItems(FXCollections.observableArrayList(service.categories()));
-        categoryFilter.setValue(service.categories().contains(filter) ? filter : null);
+        categoryFilter.setValue(filter != null && service.categories().contains(filter) ? filter : null);
         categoryField.setItems(FXCollections.observableArrayList(service.categories()));
-        categoryField.setValue(service.categories().contains(selected) ? selected : null);
+        categoryField.setValue(selected != null && service.categories().contains(selected) ? selected : null);
         categoryTable.setItems(FXCollections.observableArrayList(service.categories()));
         refreshProducts();
     }
