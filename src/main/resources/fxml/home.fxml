@@ -1,25 +1,59 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <?import javafx.geometry.Insets?>
-<?import javafx.scene.control.Button?>
-<?import javafx.scene.control.Label?>
-<?import javafx.scene.layout.BorderPane?>
-<?import javafx.scene.layout.VBox?>
-<BorderPane xmlns:fx="http://javafx.com/fxml/1" fx:controller="ma.emsi.stockflow.controller.HomeController" styleClass="app-root">
-    <top>
-        <VBox spacing="4" styleClass="header">
-            <padding><Insets top="24" right="32" bottom="24" left="32"/></padding>
-            <Label text="StockFlow" styleClass="brand"/>
-            <Label text="Gestion de stock" styleClass="muted"/>
-        </VBox>
-    </top>
-    <center>
-        <VBox alignment="CENTER_LEFT" spacing="16" maxWidth="560" styleClass="welcome">
-            <padding><Insets top="32" right="32" bottom="32" left="32"/></padding>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<BorderPane xmlns:fx="http://javafx.com/fxml/1" fx:id="root" fx:controller="ma.emsi.stockflow.controller.HomeController" styleClass="app-root">
+    <fx:define><ToggleGroup fx:id="navigation"/></fx:define>
+    <left>
+        <VBox prefWidth="220" minWidth="200" spacing="6" styleClass="sidebar">
+            <padding><Insets top="24" right="14" bottom="20" left="14"/></padding>
+            <HBox alignment="CENTER_LEFT" spacing="10">
+                <Label text="SF" styleClass="brand-mark"/>
+                <VBox spacing="2">
+                    <Label text="StockFlow" styleClass="brand"/>
+                    <Label text="Gestion de stock" styleClass="muted"/>
+                </VBox>
+            </HBox>
+            <Region prefHeight="22"/>
             <Label text="ESPACE DE TRAVAIL" styleClass="eyebrow"/>
-            <Label text="Bienvenue dans StockFlow" wrapText="true" styleClass="heading"/>
-            <Label text="Votre application de gestion de stock prend forme. Les modules seront intégrés progressivement." wrapText="true" styleClass="body-copy"/>
-            <Button text="Vérifier l’interface" onAction="#checkInterface" styleClass="primary-button"/>
-            <Label fx:id="statusLabel" text="Mode démonstration — aucune donnée réelle." wrapText="true" styleClass="muted"/>
+            <ToggleButton fx:id="dashboardButton" text="Tableau de bord" toggleGroup="$navigation" maxWidth="Infinity" styleClass="nav-button"/>
+            <ToggleButton fx:id="productsButton" text="Produits" toggleGroup="$navigation" maxWidth="Infinity" styleClass="nav-button"/>
+            <ToggleButton text="Catégories" toggleGroup="$navigation" maxWidth="Infinity" styleClass="nav-button"/>
+            <ToggleButton text="Fournisseurs" toggleGroup="$navigation" maxWidth="Infinity" styleClass="nav-button"/>
+            <ToggleButton text="Mouvements" toggleGroup="$navigation" maxWidth="Infinity" styleClass="nav-button"/>
+            <Region prefHeight="12"/>
+            <Label text="SUIVI" styleClass="eyebrow"/>
+            <ToggleButton text="Alertes" toggleGroup="$navigation" maxWidth="Infinity" styleClass="nav-button"/>
+            <ToggleButton text="Rapports" toggleGroup="$navigation" maxWidth="Infinity" styleClass="nav-button"/>
+            <ToggleButton text="Utilisateurs" toggleGroup="$navigation" maxWidth="Infinity" styleClass="nav-button"/>
+            <Region VBox.vgrow="ALWAYS"/>
+            <Separator/>
+            <Label text="Version 0.1 · Démonstration" wrapText="true" styleClass="muted"/>
+        </VBox>
+    </left>
+    <center>
+        <VBox>
+            <HBox alignment="CENTER_LEFT" spacing="12" styleClass="header">
+                <padding><Insets top="18" right="24" bottom="18" left="24"/></padding>
+                <VBox spacing="4" HBox.hgrow="ALWAYS">
+                    <Label fx:id="pageTitle" styleClass="page-title"/>
+                    <Label fx:id="pageDescription" wrapText="true" styleClass="muted"/>
+                </VBox>
+                <ToggleButton fx:id="themeButton" text="Mode sombre" onAction="#changeTheme" styleClass="secondary-button"/>
+            </HBox>
+            <ScrollPane fitToWidth="true" VBox.vgrow="ALWAYS" styleClass="workspace">
+                <content>
+                    <VBox spacing="18">
+                        <padding><Insets top="28" right="28" bottom="28" left="28"/></padding>
+                        <Label text="ESPACE DE TRAVAIL" styleClass="eyebrow"/>
+                        <VBox spacing="12" styleClass="surface-card">
+                            <Label fx:id="contentTitle" wrapText="true" styleClass="heading"/>
+                            <Label fx:id="contentDescription" wrapText="true" styleClass="body-copy"/>
+                            <Label text="Mode démonstration · Base de données non connectée" wrapText="true" styleClass="status-pill"/>
+                        </VBox>
+                    </VBox>
+                </content>
+            </ScrollPane>
         </VBox>
     </center>
 </BorderPane>

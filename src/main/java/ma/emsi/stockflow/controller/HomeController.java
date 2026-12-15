@@ -2,12 +2,57 @@ package ma.emsi.stockflow.controller;
 
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;
+import javafx.scene.control.ToggleButton;
+import javafx.scene.control.ToggleGroup;
+import javafx.scene.layout.BorderPane;
 
 public final class HomeController {
-    @FXML private Label statusLabel;
+    @FXML private BorderPane root;
+    @FXML private ToggleGroup navigation;
+    @FXML private ToggleButton dashboardButton;
+    @FXML private ToggleButton themeButton;
+    @FXML private Label pageTitle;
+    @FXML private Label pageDescription;
+    @FXML private Label contentTitle;
+    @FXML private Label contentDescription;
 
     @FXML
-    private void checkInterface() {
-        statusLabel.setText("Interface opérationnelle — base de données non connectée.");
+    private void initialize() {
+        navigation.selectedToggleProperty().addListener((observable, previous, selected) -> {
+            if (selected == null) {
+                if (previous != null) navigation.selectToggle(previous);
+                return;
+            }
+            showPage(((ToggleButton) selected).getText());
+        });
+        navigation.selectToggle(dashboardButton);
+        showPage(dashboardButton.getText());
+    }
+
+    private void showPage(String page) {
+        pageTitle.setText(page);
+        String description = switch (page) {
+            case "Tableau de bord" -> "Vue globale de votre inventaire";
+            case "Produits" -> "Consulter et gérer le catalogue";
+            case "Catégories" -> "Organiser les familles de produits";
+            case "Fournisseurs" -> "Gérer les partenaires et leurs coordonnées";
+            case "Mouvements" -> "Suivre les entrées et sorties de stock";
+            case "Alertes" -> "Identifier les stocks à réapprovisionner";
+            case "Rapports" -> "Consulter et exporter les données";
+            default -> "Gérer les comptes et les accès";
+        };
+        pageDescription.setText(description);
+        contentTitle.setText(page.equals("Tableau de bord") ? "Bienvenue dans StockFlow" : page);
+        contentDescription.setText(page.equals("Tableau de bord")
+                ? "Sélectionnez un module dans le menu pour découvrir votre espace de travail."
+                : "Ce module sera disponible lors d’une prochaine étape.");
+    }
+
+    @FXML
+    private void changeTheme() {
+        boolean dark = themeButton.isSelected();
+        root.getStyleClass().remove("dark");
+        if (dark) root.getStyleClass().add("dark");
+        themeButton.setText(dark ? "Mode clair" : "Mode sombre");
     }
 }
