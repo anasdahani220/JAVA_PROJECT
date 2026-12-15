@@ -6,6 +6,7 @@ import javafx.scene.control.Label;
 import javafx.scene.control.ToggleButton;
 import javafx.scene.control.ToggleGroup;
 import javafx.scene.layout.BorderPane;
+import javafx.scene.layout.VBox;
 
 public final class HomeController {
     @FunctionalInterface
@@ -33,6 +34,8 @@ public final class HomeController {
     @FXML private ToggleButton themeButton;
     @FXML private Label pageTitle;
     @FXML private Label pageDescription;
+    @FXML private VBox dashboardView;
+    @FXML private VBox placeholderView;
     @FXML private Label contentTitle;
     @FXML private Label contentDescription;
 
@@ -50,6 +53,11 @@ public final class HomeController {
     }
 
     private void showPage(String page) {
+        boolean dashboard = page.equals("Tableau de bord");
+        dashboardView.setVisible(dashboard);
+        dashboardView.setManaged(dashboard);
+        placeholderView.setVisible(!dashboard);
+        placeholderView.setManaged(!dashboard);
         pageTitle.setText(page);
         String description = switch (page) {
             case "Tableau de bord" -> "Vue globale de votre inventaire";

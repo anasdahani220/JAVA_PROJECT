@@ -32,6 +32,8 @@ class FoundationTest {
             ToggleButton dashboard = (ToggleButton) root.lookup("#dashboardButton");
             ToggleButton theme = (ToggleButton) root.lookup("#themeButton");
             assertEquals("Tableau de bord", title.getText());
+            assertEquals("7", ((Label) root.lookup("#productCount")).getText());
+            assertEquals("253", ((Label) root.lookup("#totalUnits")).getText());
             products.fire();
             assertEquals("Produits", title.getText());
             products.fire();
