@@ -1,0 +1,10 @@
+.app-root { -fx-background-color: #F7F3EC; -fx-font-family: "System"; -fx-font-size: 14px; }
+.header { -fx-background-color: #FFFFFF; -fx-border-color: transparent transparent #E3DDD2 transparent; }
+.brand { -fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: #1E1E1C; }
+.muted { -fx-text-fill: #625E55; }
+.eyebrow { -fx-text-fill: #7A5F33; -fx-font-size: 12px; -fx-font-weight: bold; }
+.heading { -fx-font-size: 32px; -fx-font-weight: bold; -fx-text-fill: #1E1E1C; }
+.body-copy { -fx-text-fill: #49463F; -fx-font-size: 16px; }
+.primary-button { -fx-background-color: #1E1E1C; -fx-text-fill: white; -fx-background-radius: 8px; -fx-padding: 12px 20px; -fx-cursor: hand; }
+.primary-button:hover { -fx-background-color: #383833; }
+.primary-button:focused { -fx-border-color: #7A5F33; -fx-border-width: 2px; -fx-border-radius: 8px; }
