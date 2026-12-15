@@ -9,6 +9,8 @@ import java.util.Locale;
 import java.time.LocalDate;
 
 public final class CatalogService {
+    private final SupplierService suppliers = new SupplierService();
+    public SupplierService suppliers() { return suppliers; }
     private final List<Product> products = new ArrayList<>();
     private final List<String> categories = new ArrayList<>();
     private final List<DashboardData.Movement> movements;
@@ -44,10 +46,11 @@ public final class CatalogService {
             int index = products.indexOf(previous);
             if (index < 0) throw new IllegalArgumentException("Produit introuvable.");
             products.set(index, value);
+            suppliers.renameReference(previous.reference(), value.reference());
         }
     }
 
-    public void delete(Product product) { products.remove(product); }
+    public void delete(Product product) { if (products.remove(product)) suppliers.unassign(product.reference()); }
 
     public void saveCategory(String previous, String value) {
         String name = value.strip();
