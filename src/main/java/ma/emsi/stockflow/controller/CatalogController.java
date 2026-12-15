@@ -66,6 +66,7 @@ public final class CatalogController {
         categoryField.setItems(FXCollections.observableArrayList(service.categories()));
         categoryField.setValue(selected != null && service.categories().contains(selected) ? selected : null);
         categoryTable.setItems(FXCollections.observableArrayList(service.categories()));
+        categoryTable.refresh();
         refreshProducts();
     }
     private void refreshProducts() {
