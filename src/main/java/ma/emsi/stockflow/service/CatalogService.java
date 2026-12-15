@@ -18,7 +18,7 @@ public final class CatalogService {
     public CatalogService(DashboardData initial) {
         products.addAll(initial.products());
         initial.products().stream().map(Product::category).distinct().sorted().forEach(categories::add);
-        movements = initial.movements();
+        movements = new ArrayList<>(initial.movements());
     }
 
     public static CatalogService demo() { return new CatalogService(DashboardData.demo(LocalDate.now())); }
@@ -41,13 +41,37 @@ public final class CatalogService {
             throw new IllegalArgumentException("Les valeurs doivent être positives ou nulles.");
         if (products.stream().anyMatch(p -> p != previous && p.reference().equalsIgnoreCase(value.reference())))
             throw new IllegalArgumentException("Cette référence existe déjà.");
-        if (previous == null) products.add(value);
+        if (previous == null) {
+            products.add(value);
+            if (value.quantity() > 0) movements.addFirst(new DashboardData.Movement(LocalDate.now(), value.name(), true, value.quantity()));
+        }
         else {
             int index = products.indexOf(previous);
             if (index < 0) throw new IllegalArgumentException("Produit introuvable.");
+            if (previous.quantity() != value.quantity()) {
+                int delta = value.quantity() - previous.quantity();
+                movements.addFirst(new DashboardData.Movement(LocalDate.now(), value.name(), delta > 0, Math.abs(delta)));
+            }
             products.set(index, value);
             suppliers.renameReference(previous.reference(), value.reference());
         }
+    }
+
+    public List<DashboardData.Movement> movements() { return List.copyOf(movements); }
+
+    public Product recordMovement(String reference, boolean entry, int quantity)
+            throws ma.emsi.stockflow.exception.StockInsuffisantException {
+        if (quantity <= 0) throw new IllegalArgumentException("La quantité doit être strictement positive.");
+        Product p = products.stream().filter(item -> item.reference().equals(reference)).findFirst()
+                .orElseThrow(() -> new IllegalArgumentException("Produit introuvable."));
+        if (!entry && quantity > p.quantity())
+            throw new ma.emsi.stockflow.exception.StockInsuffisantException("Stock insuffisant : " + p.quantity() + " unité(s) disponible(s).");
+        long result = (long) p.quantity() + (entry ? quantity : -quantity);
+        if (result > Integer.MAX_VALUE) throw new IllegalArgumentException("Quantité maximale dépassée.");
+        Product updated = new Product(p.reference(), p.name(), p.category(), (int) result, p.threshold(), p.unitPrice());
+        products.set(products.indexOf(p), updated);
+        movements.addFirst(new DashboardData.Movement(LocalDate.now(), p.name(), entry, quantity));
+        return updated;
     }
 
     public void delete(Product product) { if (products.remove(product)) suppliers.unassign(product.reference()); }
