@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.VBox?>
+<BorderPane xmlns:fx="http://javafx.com/fxml/1" fx:controller="ma.emsi.stockflow.controller.HomeController" styleClass="app-root">
+    <top>
+        <VBox spacing="4" styleClass="header">
+            <padding><Insets top="24" right="32" bottom="24" left="32"/></padding>
+            <Label text="StockFlow" styleClass="brand"/>
+            <Label text="Gestion de stock" styleClass="muted"/>
+        </VBox>
+    </top>
+    <center>
+        <VBox alignment="CENTER_LEFT" spacing="16" maxWidth="560" styleClass="welcome">
+            <padding><Insets top="32" right="32" bottom="32" left="32"/></padding>
+            <Label text="ESPACE DE TRAVAIL" styleClass="eyebrow"/>
+            <Label text="Bienvenue dans StockFlow" wrapText="true" styleClass="heading"/>
+            <Label text="Votre application de gestion de stock prend forme. Les modules seront intégrés progressivement." wrapText="true" styleClass="body-copy"/>
+            <Button text="Vérifier l’interface" onAction="#checkInterface" styleClass="primary-button"/>
+            <Label fx:id="statusLabel" text="Mode démonstration — aucune donnée réelle." wrapText="true" styleClass="muted"/>
+        </VBox>
+    </center>
+</BorderPane>
