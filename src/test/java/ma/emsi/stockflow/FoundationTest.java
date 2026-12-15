@@ -5,7 +5,7 @@ import javafx.application.Platform;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
-import javafx.scene.control.Button;
+import javafx.scene.control.ToggleButton;
 import javafx.scene.control.Label;
 import java.util.concurrent.FutureTask;
 import java.util.concurrent.TimeUnit;
@@ -19,23 +19,32 @@ class FoundationTest {
     }
 
     @Test
-    void welcomeScreenLoadsAndResponds() throws Exception {
-        try {
-            Platform.startup(() -> {});
-        } catch (IllegalStateException alreadyStarted) {
-            // Toolkit already initialized.
-        }
+    void navigationAndThemeWork() throws Exception {
+        try { Platform.startup(() -> {}); }
+        catch (IllegalStateException alreadyStarted) { }
         FutureTask<Void> task = new FutureTask<>(() -> {
             Parent root = FXMLLoader.load(StockFlowApp.class.getResource("/fxml/home.fxml"));
             Scene scene = new Scene(root);
             scene.getStylesheets().add(StockFlowApp.class.getResource("/css/app.css").toExternalForm());
             root.applyCss();
-            Button button = (Button) root.lookup(".primary-button");
-            Label status = (Label) root.lookup("#statusLabel");
-            assertNotNull(button);
-            assertNotNull(status);
-            button.fire();
-            assertTrue(status.getText().startsWith("Interface opérationnelle"));
+            Label title = (Label) root.lookup("#pageTitle");
+            ToggleButton products = (ToggleButton) root.lookup("#productsButton");
+            ToggleButton dashboard = (ToggleButton) root.lookup("#dashboardButton");
+            ToggleButton theme = (ToggleButton) root.lookup("#themeButton");
+            assertEquals("Tableau de bord", title.getText());
+            products.fire();
+            assertEquals("Produits", title.getText());
+            products.fire();
+            assertTrue(products.isSelected());
+            dashboard.fire();
+            assertEquals("Tableau de bord", title.getText());
+            theme.fire();
+            assertTrue(root.getStyleClass().contains("dark"));
+            assertEquals("Mode clair", theme.getText());
+            root.applyCss();
+            theme.fire();
+            assertFalse(root.getStyleClass().contains("dark"));
+            assertEquals("Mode sombre", theme.getText());
             return null;
         });
         Platform.runLater(task);
