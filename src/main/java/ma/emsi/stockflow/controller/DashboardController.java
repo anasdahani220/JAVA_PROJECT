@@ -23,10 +23,13 @@ public final class DashboardController {
     @FXML private VBox alertsList;
     @FXML private VBox recentList;
 
-    @FXML
-    private void initialize() {
+    public void refresh(DashboardData data) {
+        movementsChart.getData().clear();
+        categoryChart.getData().clear();
+        alertsList.getChildren().clear();
+        recentList.getChildren().clear();
         LocalDate today = LocalDate.now();
-        DashboardService service = new DashboardService(DashboardData.demo(today));
+        DashboardService service = new DashboardService(data);
         NumberFormat format = NumberFormat.getNumberInstance(Locale.FRANCE);
         format.setMaximumFractionDigits(2);
         productCount.setText(String.valueOf(service.productCount()));

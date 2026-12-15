@@ -51,3 +51,13 @@
 .default-color0.chart-bar, .default-color0.chart-pie { -fx-bar-fill: #7A5F33; -fx-pie-color: #7A5F33; }
 .default-color1.chart-bar, .default-color1.chart-pie { -fx-bar-fill: #829A90; -fx-pie-color: #829A90; }
 .default-color2.chart-pie { -fx-pie-color: #B5A6C3; }
+
+.table-view { -fx-background-color: -sf-surface; -fx-border-color: -sf-line; -fx-border-radius: 6px; -fx-background-radius: 6px; -fx-table-cell-border-color: transparent; }
+.table-view .column-header-background, .table-view .column-header, .table-view .filler { -fx-background-color: -sf-selected; }
+.table-view .column-header .label { -fx-text-fill: -sf-text; }
+.table-row-cell { -fx-background-color: -sf-surface; -fx-border-color: transparent transparent -sf-line transparent; }
+.table-row-cell:selected { -fx-background-color: -sf-selected; }
+.table-cell { -fx-text-fill: -sf-text; -fx-padding: 7px; }
+.combo-box { -fx-background-color: -sf-surface; -fx-border-color: -sf-line; -fx-border-radius: 6px; }
+.combo-box .list-cell, .combo-box-popup .list-cell { -fx-background-color: -sf-surface; -fx-text-fill: -sf-text; }
+.combo-box-popup .list-cell:hover { -fx-background-color: -sf-selected; }

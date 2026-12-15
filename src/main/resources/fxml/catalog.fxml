@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<VBox xmlns:fx="http://javafx.com/fxml/1" fx:controller="ma.emsi.stockflow.controller.CatalogController" spacing="16">
+    <Label text="Données de démonstration · modifications temporaires" styleClass="status-pill" wrapText="true"/>
+    <VBox fx:id="productPanel" spacing="14">
+        <VBox styleClass="surface-card" spacing="10">
+            <Label text="Catalogue des produits" styleClass="section-title"/>
+            <FlowPane hgap="8" vgap="8">
+                <TextField fx:id="searchField" promptText="Rechercher un produit…" styleClass="form-field"/>
+                <ComboBox fx:id="categoryFilter" promptText="Toutes catégories" prefWidth="160"/>
+                <Button text="Réinitialiser" onAction="#clearFilter" styleClass="secondary-button"/>
+            </FlowPane>
+            <Label fx:id="resultCount" styleClass="muted"/>
+            <TableView fx:id="productTable" prefHeight="290"/>
+            <FlowPane hgap="8" vgap="8">
+                <Button text="+ Nouveau" onAction="#newProduct" styleClass="primary-button"/>
+                <Button text="Modifier" onAction="#editProduct" styleClass="secondary-button"/>
+                <Button text="Supprimer" onAction="#deleteProduct" styleClass="secondary-button"/>
+            </FlowPane>
+        </VBox>
+        <VBox styleClass="surface-card" spacing="10">
+            <Label text="Fiche produit" styleClass="section-title"/>
+            <TilePane prefColumns="2" hgap="12" vgap="12" prefTileWidth="235">
+                <VBox spacing="5"><Label text="Référence" styleClass="field-label"/><TextField fx:id="referenceField" styleClass="form-field"/></VBox>
+                <VBox spacing="5"><Label text="Nom" styleClass="field-label"/><TextField fx:id="nameField" styleClass="form-field"/></VBox>
+                <VBox spacing="5"><Label text="Catégorie" styleClass="field-label"/><ComboBox fx:id="categoryField" maxWidth="Infinity"/></VBox>
+                <VBox spacing="5"><Label text="Quantité" styleClass="field-label"/><TextField fx:id="quantityField" text="0" styleClass="form-field"/></VBox>
+                <VBox spacing="5"><Label text="Seuil d’alerte" styleClass="field-label"/><TextField fx:id="thresholdField" text="0" styleClass="form-field"/></VBox>
+                <VBox spacing="5"><Label text="Prix unitaire (DH)" styleClass="field-label"/><TextField fx:id="priceField" styleClass="form-field"/></VBox>
+            </TilePane>
+            <Button text="Enregistrer" onAction="#saveProduct" styleClass="primary-button"/>
+            <Label fx:id="productMessage" wrapText="true" styleClass="body-copy"/>
+        </VBox>
+    </VBox>
+    <VBox fx:id="categoryPanel" spacing="14">
+        <VBox styleClass="surface-card" spacing="10">
+            <Label text="Catégories de produits" styleClass="section-title"/>
+            <TableView fx:id="categoryTable" prefHeight="240"/>
+            <FlowPane hgap="8" vgap="8">
+                <Button text="+ Nouvelle" onAction="#newCategory" styleClass="primary-button"/>
+                <Button text="Modifier" onAction="#editCategory" styleClass="secondary-button"/>
+                <Button text="Supprimer" onAction="#deleteCategory" styleClass="secondary-button"/>
+            </FlowPane>
+            <Label text="Nom de la catégorie" styleClass="field-label"/>
+            <TextField fx:id="categoryName" styleClass="form-field" maxWidth="400"/>
+            <Button text="Enregistrer" onAction="#saveCategory" styleClass="primary-button"/>
+            <Label fx:id="categoryMessage" wrapText="true" styleClass="body-copy"/>
+        </VBox>
+    </VBox>
+</VBox>
