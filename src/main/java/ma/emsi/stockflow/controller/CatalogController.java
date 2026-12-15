@@ -56,6 +56,7 @@ public final class CatalogController {
     public void showCategories(boolean category) {
         categoryPanel.setVisible(category); categoryPanel.setManaged(category);
         productPanel.setVisible(!category); productPanel.setManaged(!category);
+        if (editing != null && !service.products().contains(editing)) newProduct();
         refresh();
     }
     private void refresh() {
