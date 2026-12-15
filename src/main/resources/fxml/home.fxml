@@ -28,6 +28,9 @@
             <ToggleButton text="Utilisateurs" toggleGroup="$navigation" maxWidth="Infinity" styleClass="nav-button"/>
             <Region VBox.vgrow="ALWAYS"/>
             <Separator/>
+            <Label fx:id="sessionLabel" text="Session de démonstration" wrapText="true" styleClass="body-copy"/>
+            <Button fx:id="logoutButton" text="Déconnexion" onAction="#logout" maxWidth="Infinity" styleClass="secondary-button"/>
+            <Label fx:id="sessionError" wrapText="true" styleClass="muted"/>
             <Label text="Version 0.1 · Démonstration" wrapText="true" styleClass="muted"/>
         </VBox>
     </left>

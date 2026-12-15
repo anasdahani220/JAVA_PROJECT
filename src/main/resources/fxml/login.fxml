@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<BorderPane xmlns:fx="http://javafx.com/fxml/1" fx:controller="ma.emsi.stockflow.controller.LoginController" styleClass="app-root">
+    <center>
+        <HBox alignment="CENTER" spacing="32">
+            <padding><Insets top="24" right="24" bottom="24" left="24"/></padding>
+            <VBox alignment="CENTER_LEFT" spacing="16" maxWidth="300" HBox.hgrow="ALWAYS">
+                <HBox alignment="CENTER_LEFT" spacing="10">
+                    <Label text="SF" styleClass="brand-mark"/>
+                    <Label text="StockFlow" styleClass="brand"/>
+                </HBox>
+                <Label text="Votre stock, sous contrôle." wrapText="true" styleClass="heading"/>
+                <Label text="Centralisez vos produits, mouvements et alertes dans un seul espace de travail." wrapText="true" styleClass="body-copy"/>
+            </VBox>
+            <VBox spacing="12" prefWidth="360" maxWidth="420" styleClass="surface-card">
+                <Label text="Bienvenue" styleClass="heading"/>
+                <Label text="Accès de démonstration" styleClass="body-copy"/>
+                <Label text="Nom d’utilisateur" styleClass="field-label"/>
+                <TextField fx:id="nameField" promptText="Votre nom" styleClass="form-field" onAction="#openDemo"/>
+                <Label text="Mot de passe" styleClass="field-label"/>
+                <PasswordField promptText="Disponible après intégration" disable="true" styleClass="form-field"/>
+                <Label fx:id="errorLabel" wrapText="true" styleClass="error-text"/>
+                <Button fx:id="loginButton" text="Entrer en mode démo" onAction="#openDemo" defaultButton="true" maxWidth="Infinity" styleClass="primary-button"/>
+                <Label text="Aucune authentification réelle à cette étape. Ne saisissez pas de mot de passe." wrapText="true" styleClass="muted"/>
+            </VBox>
+        </HBox>
+    </center>
+</BorderPane>
