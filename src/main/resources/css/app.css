@@ -29,3 +29,10 @@
 .secondary-button:hover { -fx-background-color: -sf-hover; }
 .nav-button:focused, .secondary-button:focused { -fx-border-color: -sf-accent; -fx-border-radius: 8px; }
 .separator .line { -fx-border-color: -sf-line transparent transparent transparent; }
+
+.field-label { -fx-text-fill: -sf-text; -fx-font-weight: bold; }
+.form-field { -fx-background-color: -sf-bg; -fx-text-fill: -sf-text; -fx-prompt-text-fill: -sf-muted; -fx-border-color: -sf-line; -fx-border-radius: 8px; -fx-background-radius: 8px; -fx-padding: 10px; }
+.form-field:focused { -fx-border-color: -sf-accent; }
+.primary-button { -fx-background-color: -sf-text; -fx-text-fill: -sf-surface; -fx-background-radius: 8px; -fx-padding: 12px; -fx-font-weight: bold; -fx-cursor: hand; }
+.primary-button:focused { -fx-border-color: -sf-accent; -fx-border-radius: 8px; }
+.error-text { -fx-text-fill: #B42318; -fx-font-size: 12px; }

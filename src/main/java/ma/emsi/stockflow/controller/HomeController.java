@@ -1,12 +1,32 @@
 package ma.emsi.stockflow.controller;
 
 import javafx.fxml.FXML;
+import java.io.IOException;
 import javafx.scene.control.Label;
 import javafx.scene.control.ToggleButton;
 import javafx.scene.control.ToggleGroup;
 import javafx.scene.layout.BorderPane;
 
 public final class HomeController {
+    @FunctionalInterface
+    public interface LogoutAction { void run() throws IOException; }
+
+    @FXML private Label sessionLabel;
+    @FXML private Label sessionError;
+    private LogoutAction onLogout;
+
+    public void configureSession(String name, LogoutAction action) {
+        sessionLabel.setText(name + " · Démo");
+        this.onLogout = action;
+    }
+
+    @FXML
+    private void logout() {
+        if (onLogout == null) return;
+        try { onLogout.run(); }
+        catch (IOException ex) { sessionError.setText("Déconnexion indisponible."); }
+    }
+
     @FXML private BorderPane root;
     @FXML private ToggleGroup navigation;
     @FXML private ToggleButton dashboardButton;
