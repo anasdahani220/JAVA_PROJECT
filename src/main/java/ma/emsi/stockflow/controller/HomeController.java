@@ -1,6 +1,7 @@
 package ma.emsi.stockflow.controller;
 
 import javafx.fxml.FXML;
+import ma.emsi.stockflow.service.CatalogService;
 import java.io.IOException;
 import javafx.scene.control.Label;
 import javafx.scene.control.ToggleButton;
@@ -34,6 +35,10 @@ public final class HomeController {
     @FXML private ToggleButton themeButton;
     @FXML private Label pageTitle;
     @FXML private Label pageDescription;
+    private final CatalogService catalog = CatalogService.demo();
+    @FXML private DashboardController dashboardViewController;
+    @FXML private CatalogController catalogViewController;
+    @FXML private VBox catalogView;
     @FXML private VBox dashboardView;
     @FXML private VBox placeholderView;
     @FXML private Label contentTitle;
@@ -41,6 +46,7 @@ public final class HomeController {
 
     @FXML
     private void initialize() {
+        catalogViewController.configure(catalog);
         navigation.selectedToggleProperty().addListener((observable, previous, selected) -> {
             if (selected == null) {
                 if (previous != null) navigation.selectToggle(previous);
@@ -56,8 +62,13 @@ public final class HomeController {
         boolean dashboard = page.equals("Tableau de bord");
         dashboardView.setVisible(dashboard);
         dashboardView.setManaged(dashboard);
-        placeholderView.setVisible(!dashboard);
-        placeholderView.setManaged(!dashboard);
+        boolean catalogPage = page.equals("Produits") || page.equals("Catégories");
+        catalogView.setVisible(catalogPage);
+        catalogView.setManaged(catalogPage);
+        placeholderView.setVisible(!dashboard && !catalogPage);
+        placeholderView.setManaged(!dashboard && !catalogPage);
+        if (dashboard) dashboardViewController.refresh(catalog.snapshot());
+        if (catalogPage) catalogViewController.showCategories(page.equals("Catégories"));
         pageTitle.setText(page);
         String description = switch (page) {
             case "Tableau de bord" -> "Vue globale de votre inventaire";
