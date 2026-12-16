@@ -106,3 +106,40 @@
 .default-color1.chart-bar .chart-legend-item-symbol { -fx-background-color: #B0BDA5; }
 .login-intro { -fx-background-color: #F9EE8B; -fx-background-radius: 14px; -fx-padding: 30px; }
 .login-intro .heading, .login-intro .brand, .login-intro .body-copy { -fx-text-fill: #30271B; }
+
+/* Reference layout: two-level navigation, restrained typography, warm surfaces. */
+.app-root { -sf-bg: #F0EEE4; -sf-surface: #F8F6EE; -sf-line: #E8E4D9; -sf-hover: #EDE9DF; -fx-font-size: 12px; }
+.app-root.dark { -sf-bg: #20201E; -sf-surface: #292925; -sf-line: #393832; -sf-hover: #34332E; }
+.icon-rail { -fx-background-color: -sf-surface; -fx-border-color: transparent -sf-line transparent transparent; }
+.rail-brand { -fx-background-color: #FF9850; -fx-text-fill: #302013; -fx-padding: 13px 0; -fx-font-weight: bold; }
+.rail-button { -fx-background-color: transparent; -fx-padding: 8px; -fx-background-radius: 9px; -fx-cursor: hand; }
+.rail-button:hover { -fx-background-color: -sf-hover; }
+.rail-button:selected { -fx-background-color: #FFAB69; }
+.rail-button:selected .nav-icon { -fx-stroke: #302013; }
+.rail-button:focused { -fx-border-color: -sf-accent; -fx-border-radius: 9px; }
+.secondary-nav { -fx-background-color: -sf-bg; -fx-border-color: transparent -sf-line transparent transparent; }
+.secondary-nav .brand { -fx-font-size: 15px; -fx-font-weight: bold; }
+.secondary-nav .eyebrow { -fx-font-size: 9px; -fx-padding: 6px 0; }
+.secondary-nav .muted { -fx-font-size: 10px; }
+.section-selected { -fx-background-color: -sf-surface; -fx-background-radius: 8px; -fx-text-fill: -sf-text; -fx-padding: 7px; -fx-font-weight: bold; }
+.subnav-button { -fx-alignment: CENTER_LEFT; -fx-background-color: transparent; -fx-text-fill: -sf-muted; -fx-padding: 7px; -fx-cursor: hand; }
+.subnav-button:hover { -fx-background-color: -sf-hover; }
+.header { -fx-border-color: transparent; }
+.page-title { -fx-font-size: 14px; -fx-font-weight: normal; }
+.section-title { -fx-font-size: 13px; -fx-font-weight: bold; }
+.dashboard .surface-card { -fx-border-color: transparent; -fx-padding: 12px; -fx-background-radius: 12px; }
+.dashboard .metric-card { -fx-border-color: transparent; -fx-padding: 10px; }
+.metric-value { -fx-font-size: 19px; -fx-font-weight: normal; }
+.metric-label { -fx-font-size: 11px; -fx-font-weight: normal; }
+.metric-note { -fx-font-size: 10px; }
+.metric-icon { -fx-scale-x: .8; -fx-scale-y: .8; -fx-stroke-width: 1.2; }
+.metric-orange { -fx-background-color: linear-gradient(to bottom right, #FFAA65, #FF9250); }
+.metric-yellow { -fx-background-color: linear-gradient(to bottom right, #FFF49E, #F5EB79); }
+.dashboard .alert-line { -fx-background-color: -sf-hover; -fx-padding: 7px; }
+.dashboard .activity-line { -fx-padding: 7px 2px; }
+.chart-plot-background { -fx-background-color: transparent; }
+.chart-horizontal-grid-lines { -fx-stroke: -sf-line; -fx-stroke-dash-array: 2 5; }
+.default-color0.chart-bar { -fx-bar-fill: linear-gradient(to bottom, #F8AA66, #DAD5B8); }
+.default-color1.chart-bar { -fx-bar-fill: linear-gradient(to bottom, #A5B49A, #E0E2D2); }
+.default-color0.chart-legend-item-symbol { -fx-background-color: #F8AA66; }
+.default-color1.chart-legend-item-symbol { -fx-background-color: #A5B49A; }

@@ -17,8 +17,8 @@ import java.util.Locale;
 
 public final class DashboardController {
     @FXML private TilePane metrics;
-    @FXML private FlowPane chartRow, activityRow;
-    @FXML private VBox movementCard, categoryCard, alertCard, recentCard;
+    @FXML private FlowPane chartRow;
+    @FXML private VBox movementCard, categoryCard;
     @FXML private Label productCount;
     @FXML private Label totalUnits;
     @FXML private Label stockValue;
@@ -36,8 +36,8 @@ public final class DashboardController {
                 metrics.setPrefTileWidth(Math.max(130, Math.floor((w - (columns - 1) * 10) / columns)));
             }
         });
-        chartRow.widthProperty().addListener((o,a,b) -> resizePair(b.doubleValue(), movementCard, categoryCard, 0.61));
-        activityRow.widthProperty().addListener((o,a,b) -> resizePair(b.doubleValue(), alertCard, recentCard, 0.5));
+        chartRow.widthProperty().addListener((o,a,b) -> resizePair(b.doubleValue(), movementCard, categoryCard, 0.64));
+
     }
 
     private void resizePair(double width, VBox left, VBox right, double ratio) {
@@ -46,7 +46,7 @@ public final class DashboardController {
             left.setPrefWidth(width);
             right.setPrefWidth(width);
         } else {
-            double available = width - 12;
+            double available = width - 10;
             left.setPrefWidth(Math.floor(available * ratio));
             right.setPrefWidth(Math.floor(available * (1 - ratio)));
         }
