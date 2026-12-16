@@ -35,6 +35,7 @@ public final class HomeController {
     @FXML private ToggleGroup navigation;
     @FXML private ToggleButton dashboardButton;
     @FXML private ToggleButton themeButton;
+    @FXML private Label sectionLabel;
     @FXML private Label pageTitle;
     @FXML private Label pageDescription;
     private final CatalogService catalog = CatalogService.demo();
@@ -94,6 +95,7 @@ public final class HomeController {
         if (catalogPage) catalogViewController.showCategories(page.equals("Catégories"));
         workspaceScroll.setVvalue(0);
         pageTitle.setText(page);
+        sectionLabel.setText(page.equals("Tableau de bord") ? "Inventaire" : page);
         String description = switch (page) {
             case "Tableau de bord" -> "Vue globale de votre inventaire";
             case "Produits" -> "Consulter et gérer le catalogue";
@@ -109,6 +111,14 @@ public final class HomeController {
         contentDescription.setText(page.equals("Tableau de bord")
                 ? "Sélectionnez un module dans le menu pour découvrir votre espace de travail."
                 : "Ce module sera disponible lors d’une prochaine étape.");
+    }
+
+    @FXML private void openProducts() { selectPage("Produits"); }
+    @FXML private void openMovements() { selectPage("Mouvements"); }
+    @FXML private void openAlerts() { selectPage("Alertes"); }
+    private void selectPage(String page) {
+        navigation.getToggles().stream().filter(t -> ((ToggleButton)t).getText().equals(page))
+                .findFirst().ifPresent(navigation::selectToggle);
     }
 
     @FXML
