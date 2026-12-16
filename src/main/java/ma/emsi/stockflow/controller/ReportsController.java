@@ -39,6 +39,18 @@ public final class ReportsController {
         TableColumn<Product,String> col = new TableColumn<>(name);
         col.setCellValueFactory(c -> new ReadOnlyStringWrapper(value.apply(c.getValue())));
         col.setPrefWidth(width);
+        if (name.equals("Stock") || name.equals("Seuil")) col.setStyle("-fx-alignment: CENTER_RIGHT;");
+        if (name.equals("État")) col.setCellFactory(column -> new TableCell<>() {
+            @Override protected void updateItem(String item, boolean empty) {
+                super.updateItem(item, empty);
+                setText(null); setGraphic(null);
+                if (!empty && item != null) {
+                    Label badge = new Label(item);
+                    badge.getStyleClass().add("Rupture".equals(item) ? "critical" : "low");
+                    setGraphic(badge);
+                }
+            }
+        });
         alertsTable.getColumns().add(col);
     }
 

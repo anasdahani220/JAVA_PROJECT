@@ -6,28 +6,29 @@
     <VBox styleClass="surface-card" spacing="8">
         <Label text="Répertoire des fournisseurs" styleClass="section-title"/>
         <TextField fx:id="searchField" promptText="Rechercher un fournisseur…" styleClass="form-field" maxWidth="400"/>
-        <TableView fx:id="supplierTable" prefHeight="205">
+        <TableView fx:id="supplierTable" prefHeight="165">
             <placeholder><Label text="Aucun fournisseur à afficher" styleClass="muted"/></placeholder>
             <columnResizePolicy><TableView fx:constant="CONSTRAINED_RESIZE_POLICY_FLEX_LAST_COLUMN"/></columnResizePolicy>
         </TableView>
         <FlowPane hgap="8" vgap="8">
-            <Button text="Nouveau fournisseur" onAction="#newSupplier" styleClass="primary-button"/>
+            <Button text="Nouveau fournisseur" onAction="#newSupplier" styleClass="secondary-button"/>
             <Button text="Modifier" onAction="#editSupplier" styleClass="secondary-button"/>
-            <Button text="Supprimer" onAction="#deleteSupplier" styleClass="secondary-button"/>
+            <Button text="Supprimer" onAction="#deleteSupplier" styleClass="danger-button"/>
         </FlowPane>
     </VBox>
-    <VBox styleClass="surface-card" spacing="8">
+    <HBox spacing="12" alignment="TOP_LEFT">
+    <VBox styleClass="surface-card" spacing="8" HBox.hgrow="ALWAYS" minWidth="0" prefWidth="680" maxWidth="Infinity">
         <Label text="Fiche fournisseur" styleClass="section-title"/>
-        <TilePane prefColumns="2" prefTileWidth="210" hgap="12" vgap="8">
-            <VBox spacing="5"><Label text="Nom / Société" styleClass="field-label"/><TextField fx:id="supplierName" styleClass="form-field"/></VBox>
-            <VBox spacing="5"><Label text="Contact" styleClass="field-label"/><TextField fx:id="contactField" styleClass="form-field"/></VBox>
-            <VBox spacing="5"><Label text="Téléphone" styleClass="field-label"/><TextField fx:id="phoneField" styleClass="form-field"/></VBox>
-            <VBox spacing="5"><Label text="E-mail" styleClass="field-label"/><TextField fx:id="emailField" styleClass="form-field"/></VBox>
-            <VBox spacing="5"><Label text="Ville" styleClass="field-label"/><TextField fx:id="cityField" styleClass="form-field"/></VBox>
+        <TilePane prefColumns="2" prefTileWidth="185" hgap="12" vgap="8">
+            <VBox spacing="4"><Label text="Nom / Société" styleClass="field-label"/><TextField fx:id="supplierName" styleClass="form-field"/></VBox>
+            <VBox spacing="4"><Label text="Contact" styleClass="field-label"/><TextField fx:id="contactField" styleClass="form-field"/></VBox>
+            <VBox spacing="4"><Label text="Téléphone" styleClass="field-label"/><TextField fx:id="phoneField" styleClass="form-field"/></VBox>
+            <VBox spacing="4"><Label text="E-mail" styleClass="field-label"/><TextField fx:id="emailField" styleClass="form-field"/></VBox>
+            <VBox spacing="4"><Label text="Ville" styleClass="field-label"/><TextField fx:id="cityField" styleClass="form-field"/></VBox>
         </TilePane>
         <Button text="Enregistrer" onAction="#saveSupplier" styleClass="primary-button"/>
     </VBox>
-    <VBox styleClass="surface-card" spacing="8">
+    <VBox styleClass="surface-card" spacing="8" HBox.hgrow="ALWAYS" minWidth="280" prefWidth="320" maxWidth="Infinity">
         <Label text="Associer un produit" styleClass="section-title"/>
         <Label text="Sélectionnez un fournisseur dans le tableau, puis un produit." styleClass="muted" wrapText="true"/>
         <ComboBox fx:id="productChoice" promptText="Choisir un produit" maxWidth="Infinity"/>
@@ -37,5 +38,6 @@
             <Button text="Retirer l’association" onAction="#unassignProduct" styleClass="secondary-button"/>
         </FlowPane>
     </VBox>
+    </HBox>
     <Label fx:id="message" wrapText="true" styleClass="body-copy"/>
 </VBox>

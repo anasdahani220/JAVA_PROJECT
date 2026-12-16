@@ -7,7 +7,7 @@
         <Label text="Alertes de réapprovisionnement" styleClass="section-title"/>
         <Label fx:id="alertSummary" styleClass="body-copy"/>
         <ComboBox fx:id="alertFilter" prefWidth="180"/>
-        <TableView fx:id="alertsTable" prefHeight="310">
+        <TableView fx:id="alertsTable" prefHeight="200">
             <columnResizePolicy><TableView fx:constant="CONSTRAINED_RESIZE_POLICY_FLEX_LAST_COLUMN"/></columnResizePolicy>
             <placeholder><Label text="Aucune alerte pour ce filtre." styleClass="muted"/></placeholder>
         </TableView>
@@ -19,21 +19,23 @@
             <Label fx:id="reportSummary" styleClass="body-copy" wrapText="true"/>
             <Label text="Les rapports CSV reflètent les données de la session et peuvent être ouverts dans Excel." styleClass="muted" wrapText="true"/>
         </VBox>
-        <VBox styleClass="surface-card" spacing="8">
+        <TilePane hgap="12" vgap="12" prefColumns="3" prefTileWidth="285">
+        <VBox styleClass="surface-card" spacing="12" maxWidth="Infinity">
             <Label text="Inventaire complet" styleClass="section-title"/>
             <Label text="Références, catégories, quantités, seuils et prix unitaires." styleClass="muted" wrapText="true"/>
             <Button fx:id="inventoryExport" text="Exporter l’inventaire (CSV)" onAction="#exportInventory" styleClass="primary-button"/>
         </VBox>
-        <VBox styleClass="surface-card" spacing="8">
-            <Label text="Produits à réapprovisionner" styleClass="section-title"/>
+        <VBox styleClass="surface-card" spacing="12" maxWidth="Infinity">
+            <Label text="Produits à réapprovisionner" wrapText="true" styleClass="section-title"/>
             <Label text="Produits en rupture ou au seuil d’alerte." styleClass="muted" wrapText="true"/>
             <Button fx:id="alertsExport" text="Exporter les alertes (CSV)" onAction="#exportAlerts" styleClass="secondary-button"/>
         </VBox>
-        <VBox styleClass="surface-card" spacing="8">
-            <Label text="Historique des mouvements" styleClass="section-title"/>
+        <VBox styleClass="surface-card" spacing="12" maxWidth="Infinity">
+            <Label text="Historique des mouvements" wrapText="true" styleClass="section-title"/>
             <Label text="Entrées et sorties enregistrées dans la session." styleClass="muted" wrapText="true"/>
             <Button fx:id="movementsExport" text="Exporter les mouvements (CSV)" onAction="#exportMovements" styleClass="secondary-button"/>
         </VBox>
+        </TilePane>
         <Label fx:id="exportStatus" styleClass="body-copy" wrapText="true"/>
     </VBox>
 </VBox>

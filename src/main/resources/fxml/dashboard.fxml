@@ -58,11 +58,11 @@
             </HBox>
         </VBox>
         <VBox fx:id="stockCard" spacing="12" styleClass="surface-card">
-            <Label text="À réapprovisionner" styleClass="section-title"/>
+            <HBox alignment="CENTER_LEFT" spacing="8"><Label text="À réapprovisionner" styleClass="section-title" HBox.hgrow="ALWAYS" maxWidth="Infinity"/><Button text="Voir les alertes" onAction="#openAlerts" styleClass="text-button"/></HBox>
             <VBox fx:id="alertsList"/>
         </VBox>
         <VBox fx:id="recentCard" spacing="12" styleClass="surface-card">
-            <Label text="Derniers mouvements" styleClass="section-title"/>
+            <HBox alignment="CENTER_LEFT" spacing="8"><Label text="Derniers mouvements" styleClass="section-title" HBox.hgrow="ALWAYS" maxWidth="Infinity"/><Button text="Voir tout" onAction="#openMovements" styleClass="text-button"/></HBox>
             <VBox fx:id="recentList"/>
         </VBox>
     </FlowPane>

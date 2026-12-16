@@ -66,6 +66,9 @@ public final class HomeController {
         sessionError.managedProperty().bind(sessionError.textProperty().isNotEmpty());
         themeButton.setTooltip(new javafx.scene.control.Tooltip());
         themeButton.getTooltip().textProperty().bind(themeButton.textProperty());
+        dashboardViewController.setNavigation(page -> navigation.getToggles().stream()
+                .filter(toggle -> toggle instanceof ToggleButton button && page.equals(button.getText()))
+                .findFirst().ifPresent(navigation::selectToggle));
         catalogViewController.configure(catalog);
         suppliersViewController.configure(catalog);
         movementsViewController.configure(catalog);

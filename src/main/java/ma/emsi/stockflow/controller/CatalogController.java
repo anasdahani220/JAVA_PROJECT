@@ -46,6 +46,7 @@ public final class CatalogController {
         TableColumn<Product,String> col = new TableColumn<>(title);
         col.setCellValueFactory(c -> new ReadOnlyStringWrapper(value.apply(c.getValue())));
         col.setPrefWidth(width);
+        if (java.util.Set.of("Stock", "Seuil", "Prix (DH)").contains(title)) col.setStyle("-fx-alignment: CENTER_RIGHT;");
         productTable.getColumns().add(col);
     }
 
@@ -74,6 +75,7 @@ public final class CatalogController {
         if (service == null) return;
         var results = service.search(searchField.getText(), categoryFilter.getValue());
         productTable.setItems(FXCollections.observableArrayList(results));
+        if (!results.isEmpty()) productTable.scrollTo(0);
         resultCount.setText(results.size() + " produit(s)");
     }
     @FXML private void clearFilter() { searchField.clear(); categoryFilter.setValue(null); }
