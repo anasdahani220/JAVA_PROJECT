@@ -33,6 +33,10 @@ public final class DashboardController {
     @FXML private HBox breakdown;
     @FXML private ToggleButton measure;
     private DashboardData snapshot;
+    private java.util.function.Consumer<String> navigate = page -> {};
+    void setNavigation(java.util.function.Consumer<String> navigate) { this.navigate = navigate; }
+    @FXML private void openAlerts() { navigate.accept("Alertes"); }
+    @FXML private void openMovements() { navigate.accept("Mouvements"); }
 
     @FXML private void initialize() {
         metrics.widthProperty().addListener((o, old, width) -> {
@@ -68,7 +72,7 @@ public final class DashboardController {
 
     void resize(double height) {
         double chartHeight = Math.clamp((height - 210) * .43, 240, 330);
-        double listHeight = Math.clamp(height - chartHeight - 200, 190, 320);
+        double listHeight = Math.clamp(height - chartHeight - 200, 190, 230);
         movementCard.setPrefHeight(chartHeight);
         categoryCard.setPrefHeight(chartHeight);
         stockCard.setPrefHeight(listHeight);
@@ -118,7 +122,15 @@ public final class DashboardController {
         var counts = new java.util.TreeMap<String, Integer>();
         if (measure.isSelected()) counts.putAll(service.unitsByCategory());
         else snapshot.products().forEach(p -> counts.merge(p.category(), 1, Integer::sum));
-        measure.setText(measure.isSelected() ? service.totalUnits() + "\nunités" : service.productCount() + "\nréférences");
+        Label number = new Label(String.valueOf(measure.isSelected() ? service.totalUnits() : service.productCount()));
+        number.getStyleClass().add("donut-number");
+        Label unit = new Label(measure.isSelected() ? "unités" : "références");
+        unit.getStyleClass().add("muted");
+        VBox center = new VBox(2, number, unit);
+        center.setAlignment(Pos.CENTER);
+        measure.setText("");
+        measure.setGraphic(center);
+        measure.setAccessibleText(number.getText() + " " + unit.getText() + " — changer la mesure");
         categoryChart.getData().clear();
         legend.getChildren().clear();
         counts.entrySet().stream().sorted(java.util.Map.Entry.<String,Integer>comparingByValue().reversed())

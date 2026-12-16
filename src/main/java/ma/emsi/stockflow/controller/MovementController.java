@@ -30,7 +30,7 @@ public final class MovementController {
             @Override public String toString(Product p) { return p == null ? "" : p.reference() + " — " + p.name(); }
             @Override public Product fromString(String text) { return null; }
         });
-        column("Date", m -> m.date().toString(), 115);
+        column("Date", m -> m.date().format(java.time.format.DateTimeFormatter.ofPattern("dd/MM/yyyy")), 115);
         column("Produit", Movement::product, 230);
         column("Type", m -> m.entry() ? "Entrée" : "Sortie", 100);
         column("Quantité", m -> (m.entry() ? "+" : "−") + m.quantity(), 100);
@@ -43,6 +43,15 @@ public final class MovementController {
         TableColumn<Movement,String> col = new TableColumn<>(title);
         col.setCellValueFactory(c -> new ReadOnlyStringWrapper(value.apply(c.getValue())));
         col.setPrefWidth(width);
+        if (title.equals("Quantité")) col.setCellFactory(column -> new TableCell<>() {
+            @Override protected void updateItem(String item, boolean empty) {
+                super.updateItem(item, empty);
+                getStyleClass().removeAll("incoming-cell", "outgoing-cell");
+                setText(empty ? null : item);
+                setAlignment(javafx.geometry.Pos.CENTER_RIGHT);
+                if (!empty && item != null) getStyleClass().add(item.startsWith("+") ? "incoming-cell" : "outgoing-cell");
+            }
+        });
         movementTable.getColumns().add(col);
     }
 

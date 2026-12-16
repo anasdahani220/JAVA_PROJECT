@@ -219,3 +219,15 @@
 .text-input { -fx-highlight-fill: -sf-selected; -fx-highlight-text-fill: -sf-text; }
 .login-intro .heading { -fx-font-size: 30px; }
 .login-form { -fx-padding: 26; }
+
+/* V3 : densité opérationnelle et états cohérents. */
+.table-row-cell:empty { -fx-border-color: transparent; }
+.table-cell { -fx-alignment: CENTER_LEFT; }
+.table-cell.incoming-cell { -fx-text-fill: -sf-in; }
+.table-cell.outgoing-cell { -fx-text-fill: -sf-out; }
+.donut-number { -fx-font-size: 26px; -fx-font-weight: bold; }
+.text-button { -fx-background-color: transparent; -fx-text-fill: -sf-accent; -fx-padding: 5 8; -fx-cursor: hand; }
+.text-button:hover { -fx-background-color: -sf-hover; -fx-background-radius: 6; }
+.danger-button { -fx-background-color: transparent; -fx-text-fill: -sf-danger; -fx-border-color: -sf-line; -fx-border-radius: 8; -fx-background-radius: 8; -fx-padding: 8 14; -fx-min-height: 36; -fx-cursor: hand; }
+.danger-button:hover { -fx-background-color: -sf-hover; }
+.rail-button:focused { -fx-border-insets: -2; -fx-border-radius: 30; }
