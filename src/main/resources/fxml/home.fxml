@@ -52,6 +52,7 @@
                         <fx:include fx:id="catalogView" source="catalog.fxml"/>
                         <fx:include fx:id="suppliersView" source="suppliers.fxml"/>
                         <fx:include fx:id="movementsView" source="movements.fxml"/>
+                        <fx:include fx:id="reportsView" source="reports.fxml"/>
                         <VBox fx:id="placeholderView" spacing="12" styleClass="surface-card">
                             <Label fx:id="contentTitle" wrapText="true" styleClass="heading"/>
                             <Label fx:id="contentDescription" wrapText="true" styleClass="body-copy"/>

@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<VBox xmlns:fx="http://javafx.com/fxml/1" fx:controller="ma.emsi.stockflow.controller.ReportsController" spacing="14">
+    <Label text="Données de démonstration · état actuel du stock" styleClass="status-pill" wrapText="true"/>
+    <VBox fx:id="alertsPanel" styleClass="surface-card" spacing="12">
+        <Label text="Alertes de réapprovisionnement" styleClass="section-title"/>
+        <Label fx:id="alertSummary" styleClass="body-copy"/>
+        <ComboBox fx:id="alertFilter" prefWidth="180"/>
+        <TableView fx:id="alertsTable" prefHeight="330">
+            <placeholder><Label text="Aucune alerte pour ce filtre." styleClass="muted"/></placeholder>
+        </TableView>
+        <Label text="Une alerte est déclenchée lorsque le stock atteint ou passe sous son seuil." wrapText="true" styleClass="muted"/>
+    </VBox>
+    <VBox fx:id="reportsPanel" spacing="14">
+        <VBox styleClass="surface-card" spacing="12">
+            <Label text="Exporter les rapports" styleClass="section-title"/>
+            <Label fx:id="reportSummary" styleClass="body-copy" wrapText="true"/>
+            <Label text="Les rapports CSV reflètent les données de la session et peuvent être ouverts dans Excel." styleClass="muted" wrapText="true"/>
+        </VBox>
+        <VBox styleClass="surface-card" spacing="10">
+            <Label text="Inventaire complet" styleClass="section-title"/>
+            <Label text="Références, catégories, quantités, seuils et prix unitaires." styleClass="muted" wrapText="true"/>
+            <Button fx:id="inventoryExport" text="Exporter l’inventaire (CSV)" onAction="#exportInventory" styleClass="primary-button"/>
+        </VBox>
+        <VBox styleClass="surface-card" spacing="10">
+            <Label text="Produits à réapprovisionner" styleClass="section-title"/>
+            <Label text="Produits en rupture ou au seuil d’alerte." styleClass="muted" wrapText="true"/>
+            <Button fx:id="alertsExport" text="Exporter les alertes (CSV)" onAction="#exportAlerts" styleClass="secondary-button"/>
+        </VBox>
+        <VBox styleClass="surface-card" spacing="10">
+            <Label text="Historique des mouvements" styleClass="section-title"/>
+            <Label text="Entrées et sorties enregistrées dans la session." styleClass="muted" wrapText="true"/>
+            <Button fx:id="movementsExport" text="Exporter les mouvements (CSV)" onAction="#exportMovements" styleClass="secondary-button"/>
+        </VBox>
+        <Label fx:id="exportStatus" styleClass="body-copy" wrapText="true"/>
+    </VBox>
+</VBox>

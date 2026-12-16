@@ -38,6 +38,8 @@ public final class HomeController {
     private final CatalogService catalog = CatalogService.demo();
     @FXML private DashboardController dashboardViewController;
     @FXML private CatalogController catalogViewController;
+    @FXML private VBox reportsView;
+    @FXML private ReportsController reportsViewController;
     @FXML private VBox movementsView;
     @FXML private MovementController movementsViewController;
     @FXML private VBox suppliersView;
@@ -53,6 +55,7 @@ public final class HomeController {
         catalogViewController.configure(catalog);
         suppliersViewController.configure(catalog);
         movementsViewController.configure(catalog);
+        reportsViewController.configure(catalog);
         navigation.selectedToggleProperty().addListener((observable, previous, selected) -> {
             if (selected == null) {
                 if (previous != null) navigation.selectToggle(previous);
@@ -79,8 +82,12 @@ public final class HomeController {
         movementsView.setVisible(movementsPage);
         movementsView.setManaged(movementsPage);
         if (movementsPage) movementsViewController.refresh();
-        placeholderView.setVisible(!dashboard && !catalogPage && !suppliersPage && !movementsPage);
-        placeholderView.setManaged(!dashboard && !catalogPage && !suppliersPage && !movementsPage);
+        boolean reportsPage = page.equals("Alertes") || page.equals("Rapports");
+        reportsView.setVisible(reportsPage);
+        reportsView.setManaged(reportsPage);
+        if (reportsPage) reportsViewController.showAlerts(page.equals("Alertes"));
+        placeholderView.setVisible(!dashboard && !catalogPage && !suppliersPage && !movementsPage && !reportsPage);
+        placeholderView.setManaged(!dashboard && !catalogPage && !suppliersPage && !movementsPage && !reportsPage);
         if (dashboard) dashboardViewController.refresh(catalog.snapshot());
         if (catalogPage) catalogViewController.showCategories(page.equals("Catégories"));
         pageTitle.setText(page);
