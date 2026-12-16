@@ -128,7 +128,8 @@ public final class DashboardController {
         unit.getStyleClass().add("muted");
         VBox center = new VBox(2, number, unit);
         center.setAlignment(Pos.CENTER);
-        measure.setText("");
+        measure.setText(number.getText() + "\n" + unit.getText());
+        measure.setContentDisplay(ContentDisplay.GRAPHIC_ONLY);
         measure.setGraphic(center);
         measure.setAccessibleText(number.getText() + " " + unit.getText() + " — changer la mesure");
         categoryChart.getData().clear();
