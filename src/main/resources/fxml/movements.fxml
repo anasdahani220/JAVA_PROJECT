@@ -9,7 +9,7 @@
         <ComboBox fx:id="movementProduct" promptText="Choisir un produit" maxWidth="Infinity"/>
         <Label fx:id="availableStock" styleClass="body-copy"/>
         <FlowPane hgap="12" vgap="12">
-            <VBox spacing="5"><Label text="Type" styleClass="field-label"/><ComboBox fx:id="movementType" prefWidth="160"/></VBox>
+            <VBox spacing="5"><Label text="Type" styleClass="field-label"/><ComboBox fx:id="movementType" prefWidth="200"/></VBox>
             <VBox spacing="5"><Label text="Quantité" styleClass="field-label"/><TextField fx:id="movementQuantity" promptText="Ex. 10" styleClass="form-field"/></VBox>
         </FlowPane>
         <Button fx:id="registerMovementButton" text="Enregistrer le mouvement" onAction="#registerMovement" styleClass="primary-button"/>
@@ -18,11 +18,14 @@
     <VBox styleClass="surface-card" spacing="10">
         <Label text="Historique des mouvements" styleClass="section-title"/>
         <FlowPane hgap="8" vgap="8">
-            <TextField fx:id="historySearch" promptText="Rechercher un produit…" styleClass="form-field"/>
+            <TextField fx:id="historySearch" promptText="Rechercher un produit…" prefWidth="245" styleClass="form-field"/>
             <ComboBox fx:id="historyType" prefWidth="125"/>
             <Button text="Réinitialiser" onAction="#resetHistory" styleClass="secondary-button"/>
         </FlowPane>
         <Label fx:id="historyCount" styleClass="muted"/>
-        <TableView fx:id="movementTable" prefHeight="330"/>
+        <TableView fx:id="movementTable" prefHeight="330">
+            <placeholder><Label text="Aucun mouvement à afficher" styleClass="muted"/></placeholder>
+            <columnResizePolicy><TableView fx:constant="CONSTRAINED_RESIZE_POLICY_FLEX_LAST_COLUMN"/></columnResizePolicy>
+        </TableView>
     </VBox>
 </VBox>

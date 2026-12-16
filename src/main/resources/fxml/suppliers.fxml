@@ -6,7 +6,10 @@
     <VBox styleClass="surface-card" spacing="10">
         <Label text="Répertoire des fournisseurs" styleClass="section-title"/>
         <TextField fx:id="searchField" promptText="Rechercher un fournisseur…" styleClass="form-field" maxWidth="400"/>
-        <TableView fx:id="supplierTable" prefHeight="230"/>
+        <TableView fx:id="supplierTable" prefHeight="230">
+            <placeholder><Label text="Aucun fournisseur à afficher" styleClass="muted"/></placeholder>
+            <columnResizePolicy><TableView fx:constant="CONSTRAINED_RESIZE_POLICY_FLEX_LAST_COLUMN"/></columnResizePolicy>
+        </TableView>
         <FlowPane hgap="8" vgap="8">
             <Button text="+ Nouveau" onAction="#newSupplier" styleClass="primary-button"/>
             <Button text="Modifier" onAction="#editSupplier" styleClass="secondary-button"/>

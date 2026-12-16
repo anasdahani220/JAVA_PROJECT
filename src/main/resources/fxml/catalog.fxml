@@ -7,12 +7,15 @@
         <VBox styleClass="surface-card" spacing="10">
             <Label text="Catalogue des produits" styleClass="section-title"/>
             <FlowPane hgap="8" vgap="8">
-                <TextField fx:id="searchField" promptText="Rechercher un produit…" styleClass="form-field"/>
-                <ComboBox fx:id="categoryFilter" promptText="Toutes catégories" prefWidth="160"/>
+                <TextField fx:id="searchField" promptText="Rechercher un produit…" prefWidth="245" styleClass="form-field"/>
+                <ComboBox fx:id="categoryFilter" promptText="Toutes catégories" prefWidth="200"/>
                 <Button text="Réinitialiser" onAction="#clearFilter" styleClass="secondary-button"/>
             </FlowPane>
             <Label fx:id="resultCount" styleClass="muted"/>
-            <TableView fx:id="productTable" prefHeight="290"/>
+            <TableView fx:id="productTable" prefHeight="290">
+                <placeholder><Label text="Aucun produit à afficher" styleClass="muted"/></placeholder>
+            <columnResizePolicy><TableView fx:constant="CONSTRAINED_RESIZE_POLICY_FLEX_LAST_COLUMN"/></columnResizePolicy>
+        </TableView>
             <FlowPane hgap="8" vgap="8">
                 <Button text="+ Nouveau" onAction="#newProduct" styleClass="primary-button"/>
                 <Button text="Modifier" onAction="#editProduct" styleClass="secondary-button"/>
@@ -36,7 +39,10 @@
     <VBox fx:id="categoryPanel" spacing="14">
         <VBox styleClass="surface-card" spacing="10">
             <Label text="Catégories de produits" styleClass="section-title"/>
-            <TableView fx:id="categoryTable" prefHeight="240"/>
+            <TableView fx:id="categoryTable" prefHeight="240">
+            <placeholder><Label text="Aucune catégorie à afficher" styleClass="muted"/></placeholder>
+            <columnResizePolicy><TableView fx:constant="CONSTRAINED_RESIZE_POLICY_FLEX_LAST_COLUMN"/></columnResizePolicy>
+        </TableView>
             <FlowPane hgap="8" vgap="8">
                 <Button text="+ Nouvelle" onAction="#newCategory" styleClass="primary-button"/>
                 <Button text="Modifier" onAction="#editCategory" styleClass="secondary-button"/>
