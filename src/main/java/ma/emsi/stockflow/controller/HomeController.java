@@ -77,6 +77,7 @@ public final class HomeController {
             }
             showPage(((ToggleButton) selected).getText());
         });
+        themeButton.setAccessibleText("Changer de thème");
         navigation.selectToggle(dashboardButton);
         showPage(dashboardButton.getText());
     }

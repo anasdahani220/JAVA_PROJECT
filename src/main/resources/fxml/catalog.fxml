@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
-<VBox xmlns:fx="http://javafx.com/fxml/1" fx:controller="ma.emsi.stockflow.controller.CatalogController" spacing="16">
+<VBox xmlns:fx="http://javafx.com/fxml/1" fx:controller="ma.emsi.stockflow.controller.CatalogController" spacing="12">
     <Label text="Données de démonstration · modifications temporaires" styleClass="status-pill" wrapText="true"/>
-    <VBox fx:id="productPanel" spacing="14">
-        <VBox styleClass="surface-card" spacing="10">
+    <VBox fx:id="productPanel" spacing="12">
+        <VBox styleClass="surface-card" spacing="8">
             <Label text="Catalogue des produits" styleClass="section-title"/>
             <FlowPane hgap="8" vgap="8">
                 <TextField fx:id="searchField" promptText="Rechercher un produit…" prefWidth="245" styleClass="form-field"/>
@@ -12,19 +12,19 @@
                 <Button text="Réinitialiser" onAction="#clearFilter" styleClass="secondary-button"/>
             </FlowPane>
             <Label fx:id="resultCount" styleClass="muted"/>
-            <TableView fx:id="productTable" prefHeight="290">
+            <TableView fx:id="productTable" prefHeight="260">
                 <placeholder><Label text="Aucun produit à afficher" styleClass="muted"/></placeholder>
             <columnResizePolicy><TableView fx:constant="CONSTRAINED_RESIZE_POLICY_FLEX_LAST_COLUMN"/></columnResizePolicy>
         </TableView>
             <FlowPane hgap="8" vgap="8">
-                <Button text="+ Nouveau" onAction="#newProduct" styleClass="primary-button"/>
+                <Button text="Nouveau produit" onAction="#newProduct" styleClass="primary-button"/>
                 <Button text="Modifier" onAction="#editProduct" styleClass="secondary-button"/>
                 <Button text="Supprimer" onAction="#deleteProduct" styleClass="secondary-button"/>
             </FlowPane>
         </VBox>
-        <VBox styleClass="surface-card" spacing="10">
+        <VBox styleClass="surface-card" spacing="8">
             <Label text="Fiche produit" styleClass="section-title"/>
-            <TilePane prefColumns="2" hgap="12" vgap="12" prefTileWidth="235">
+            <TilePane prefColumns="2" hgap="12" vgap="8" prefTileWidth="210">
                 <VBox spacing="5"><Label text="Référence" styleClass="field-label"/><TextField fx:id="referenceField" styleClass="form-field"/></VBox>
                 <VBox spacing="5"><Label text="Nom" styleClass="field-label"/><TextField fx:id="nameField" styleClass="form-field"/></VBox>
                 <VBox spacing="5"><Label text="Catégorie" styleClass="field-label"/><ComboBox fx:id="categoryField" maxWidth="Infinity"/></VBox>
@@ -36,15 +36,15 @@
             <Label fx:id="productMessage" wrapText="true" styleClass="body-copy"/>
         </VBox>
     </VBox>
-    <VBox fx:id="categoryPanel" spacing="14">
-        <VBox styleClass="surface-card" spacing="10">
+    <VBox fx:id="categoryPanel" spacing="12">
+        <VBox styleClass="surface-card" spacing="8">
             <Label text="Catégories de produits" styleClass="section-title"/>
-            <TableView fx:id="categoryTable" prefHeight="240">
+            <TableView fx:id="categoryTable" prefHeight="250">
             <placeholder><Label text="Aucune catégorie à afficher" styleClass="muted"/></placeholder>
             <columnResizePolicy><TableView fx:constant="CONSTRAINED_RESIZE_POLICY_FLEX_LAST_COLUMN"/></columnResizePolicy>
         </TableView>
             <FlowPane hgap="8" vgap="8">
-                <Button text="+ Nouvelle" onAction="#newCategory" styleClass="primary-button"/>
+                <Button text="Nouvelle catégorie" onAction="#newCategory" styleClass="primary-button"/>
                 <Button text="Modifier" onAction="#editCategory" styleClass="secondary-button"/>
                 <Button text="Supprimer" onAction="#deleteCategory" styleClass="secondary-button"/>
             </FlowPane>

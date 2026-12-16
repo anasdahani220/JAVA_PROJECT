@@ -38,23 +38,28 @@ public final class DashboardController {
         metrics.widthProperty().addListener((o, old, width) -> {
             double w = width.doubleValue();
             int columns = w >= 720 ? 4 : 2;
-            metrics.setPrefTileWidth(Math.max(130, Math.floor((w - (columns - 1) * metrics.getHgap()) / columns)));
+            metrics.setPrefColumns(columns);
+            metrics.setPrefTileWidth(Math.max(0, Math.floor((w - (columns - 1) * metrics.getHgap() - 2) / columns)));
             metrics.getStyleClass().remove("compact");
             if (w < 1000) metrics.getStyleClass().add("compact");
         });
         chartRow.widthProperty().addListener((o, old, width) -> {
             double w = width.doubleValue();
             boolean stacked = w < 900;
-            double available = w - chartRow.getHgap();
+            double available = w - chartRow.getHgap() - 2;
             double left = stacked ? w : Math.floor(available * .61);
             double right = stacked ? w : Math.floor(available - left);
             movementCard.setPrefWidth(left);
+            movementCard.setMaxWidth(left);
             categoryCard.setPrefWidth(right);
+            categoryCard.setMaxWidth(right);
             stockCard.setPrefWidth(left);
+            stockCard.setMaxWidth(left);
             recentCard.setPrefWidth(right);
+            recentCard.setMaxWidth(right);
         });
         breakdown.widthProperty().addListener((o, old, width) -> {
-            double size = Math.clamp(width.doubleValue() * .48, 120, 210);
+            double size = Math.clamp(width.doubleValue() * .44, 100, 180);
             ring.setPrefSize(size, size);
             ring.setMaxSize(size, size);
             measure.setPrefSize(size * .64, size * .64);
@@ -62,12 +67,12 @@ public final class DashboardController {
     }
 
     void resize(double height) {
-        double chartHeight = Math.clamp((height - 275) * .55, 265, 490);
-        double listHeight = Math.clamp(height - chartHeight - 275, 245, 380);
+        double chartHeight = Math.clamp((height - 210) * .43, 240, 330);
+        double listHeight = Math.clamp(height - chartHeight - 200, 190, 320);
         movementCard.setPrefHeight(chartHeight);
-        categoryCard.setMinHeight(chartHeight);
-        stockCard.setMinHeight(listHeight);
-        recentCard.setMinHeight(listHeight);
+        categoryCard.setPrefHeight(chartHeight);
+        stockCard.setPrefHeight(listHeight);
+        recentCard.setPrefHeight(listHeight);
     }
 
     public void refresh(DashboardData data) {
@@ -95,16 +100,20 @@ public final class DashboardController {
         DateTimeFormatter dayFormat = DateTimeFormatter.ofPattern("dd/MM");
         service.recentMovements().forEach(m -> {
             Label arrow = new Label(m.entry() ? "↑" : "↓");
+            arrow.setAccessibleText(m.entry() ? "Entrée" : "Sortie");
             arrow.getStyleClass().add(m.entry() ? "incoming" : "outgoing");
             Label date = new Label(m.date().format(dayFormat));
             date.getStyleClass().add("muted");
-            recentList.getChildren().add(row(arrow, flexible(m.product()), date,
-                    new Label((m.entry() ? "+" : "−") + m.quantity())));
+            Label quantity = column((m.entry() ? "+" : "−") + m.quantity(), 52);
+            quantity.setAlignment(Pos.CENTER_RIGHT);
+            quantity.getStyleClass().add(m.entry() ? "incoming" : "outgoing");
+            recentList.getChildren().add(row(arrow, flexible(m.product()), date, quantity));
         });
         if (recentList.getChildren().isEmpty()) recentList.getChildren().add(new Label("Aucun mouvement"));
     }
 
     @FXML private void updateCategories() {
+        if (snapshot == null) return;
         var service = new DashboardService(snapshot);
         var counts = new java.util.TreeMap<String, Integer>();
         if (measure.isSelected()) counts.putAll(service.unitsByCategory());
@@ -141,7 +150,11 @@ public final class DashboardController {
         Label badge = column(status, 76);
         badge.setAlignment(Pos.CENTER);
         badge.getStyleClass().add(style);
-        HBox row = row(flexible(name), column(reference, 80), column(stock, 56), column(threshold, 52), badge);
+        Label stockCell = column(stock, 48);
+        Label thresholdCell = column(threshold, 48);
+        stockCell.setAlignment(Pos.CENTER_RIGHT);
+        thresholdCell.setAlignment(Pos.CENTER_RIGHT);
+        HBox row = row(flexible(name), column(reference, 76), stockCell, thresholdCell, badge);
         if (style.equals("muted")) row.getStyleClass().add("columns");
         return row;
     }

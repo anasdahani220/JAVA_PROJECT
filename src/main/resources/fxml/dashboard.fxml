@@ -4,38 +4,38 @@
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 <?import javafx.scene.shape.SVGPath?>
-<VBox xmlns:fx="http://javafx.com/fxml/1" fx:controller="ma.emsi.stockflow.controller.DashboardController" spacing="16" styleClass="dashboard">
-    <TilePane fx:id="metrics" prefColumns="4" hgap="16" vgap="16">
-        <VBox spacing="10" maxWidth="Infinity" styleClass="metric-card">
+<VBox xmlns:fx="http://javafx.com/fxml/1" fx:controller="ma.emsi.stockflow.controller.DashboardController" spacing="12" styleClass="dashboard">
+    <TilePane fx:id="metrics" prefColumns="4" hgap="12" vgap="12">
+        <VBox spacing="6" maxWidth="Infinity" minWidth="0" styleClass="metric-card">
             <HBox alignment="CENTER_LEFT">
                 <Label text="Références" styleClass="metric-label" maxWidth="Infinity" HBox.hgrow="ALWAYS"/>
                 <SVGPath content="M2 6 L11 2 L20 6 V16 L11 20 L2 16 Z M2 6 L11 10 L20 6 M11 10 V20" styleClass="metric-icon"/>
             </HBox>
             <Label fx:id="productCount" styleClass="metric-value"/>
         </VBox>
-        <VBox spacing="10" maxWidth="Infinity" styleClass="metric-card">
+        <VBox spacing="6" maxWidth="Infinity" minWidth="0" styleClass="metric-card">
             <HBox alignment="CENTER_LEFT">
                 <Label text="Valeur du stock" styleClass="metric-label" maxWidth="Infinity" HBox.hgrow="ALWAYS"/>
                 <SVGPath content="M11 2 A9 9 0 1 0 11 20 A9 9 0 1 0 11 2 M11 5 V17 M15 7 H9 Q6 7 6 10 Q6 12 11 12 Q16 12 16 15 H7" styleClass="metric-icon"/>
             </HBox>
             <Label fx:id="stockValue" styleClass="metric-value"/>
         </VBox>
-        <VBox spacing="10" maxWidth="Infinity" styleClass="metric-card">
+        <VBox spacing="6" maxWidth="Infinity" minWidth="0" styleClass="metric-card">
             <HBox alignment="CENTER_LEFT">
                 <Label text="Unités en stock" styleClass="metric-label" maxWidth="Infinity" HBox.hgrow="ALWAYS"/>
                 <SVGPath content="M2 3 H9 V10 H2 Z M13 3 H20 V10 H13 Z M2 14 H9 V21 H2 Z M13 14 H20 V21 H13 Z" styleClass="metric-icon"/>
             </HBox>
             <Label fx:id="totalUnits" styleClass="metric-value"/>
         </VBox>
-        <VBox spacing="10" maxWidth="Infinity" styleClass="metric-card">
+        <VBox spacing="6" maxWidth="Infinity" minWidth="0" styleClass="metric-card">
             <HBox alignment="CENTER_LEFT">
                 <Label text="Alertes de stock" styleClass="metric-label" maxWidth="Infinity" HBox.hgrow="ALWAYS"/>
                 <SVGPath content="M11 2 L21 19 H1 Z M11 8 V13 M11 16 V17" styleClass="metric-icon"/>
             </HBox>
-            <Label fx:id="alertCount" styleClass="metric-value"/>
+            <Label fx:id="alertCount" styleClass="metric-value, alert-value"/>
         </VBox>
     </TilePane>
-    <FlowPane fx:id="chartRow" hgap="16" vgap="16">
+    <FlowPane fx:id="chartRow" hgap="12" vgap="12">
         <VBox fx:id="movementCard" spacing="8" styleClass="surface-card">
             <HBox alignment="CENTER_LEFT" spacing="12">
                 <Label text="Mouvements de stock" styleClass="section-title" HBox.hgrow="ALWAYS" maxWidth="Infinity"/>
@@ -43,7 +43,7 @@
                 <Label text="●  Sorties" styleClass="outgoing"/>
             </HBox>
             <Label text="7 derniers jours" styleClass="muted"/>
-            <MovementChart fx:id="movementsChart" prefHeight="160" VBox.vgrow="ALWAYS"/>
+            <MovementChart fx:id="movementsChart" prefHeight="150" VBox.vgrow="ALWAYS"/>
         </VBox>
         <VBox fx:id="categoryCard" spacing="8" styleClass="surface-card">
             <Label text="Répartition par catégorie" styleClass="section-title"/>

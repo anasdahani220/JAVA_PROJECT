@@ -23,11 +23,12 @@ public final class MovementChart extends Region {
     private double plottedHeight;
 
     public MovementChart() {
-        setMinSize(0, 160);
-        setPrefHeight(210);
+        setMinSize(0, 130);
+        setPrefHeight(180);
         detail.getStyleClass().add("detail");
         guide.getStyleClass().add("grid-line");
         setOnMouseMoved(event -> {
+            if (step <= 0 || dates[0] == null) return;
             int day = Math.clamp(Math.round((event.getX() - LEFT) / step), 0, DAYS - 1);
             double x = LEFT + day * step;
             guide.setStartX(x);
@@ -98,6 +99,11 @@ public final class MovementChart extends Region {
             area.getStyleClass().add("area" + series);
             line.getStyleClass().add("curve" + series);
             getChildren().addAll(area, line);
+            for (int i = 0; i < DAYS; i++) {
+                Circle point = new Circle(LEFT + step * i, bottom - values[i] * scale, 2.7);
+                point.getStyleClass().add("point" + series);
+                getChildren().add(point);
+            }
         }
         guide.setStartY(12);
         guide.setEndY(bottom);
