@@ -2,7 +2,7 @@
     -sf-bg: #F3F5F7; -sf-surface: #FFFFFF; -sf-text: #202329;
     -sf-muted: #626976; -sf-line: #DFE3E8; -sf-accent: #536810;
     -sf-selected: #E7EFCC; -sf-hover: #EEF1F4;
-    -fx-background-color: -sf-bg; -fx-font-family: "DejaVu Sans"; -fx-font-size: 13px;
+    -fx-background-color: -sf-bg; -fx-font-family: "System"; -fx-font-size: 13px;
 }
 .app-root.dark {
     -sf-bg: #151618; -sf-surface: #242528; -sf-text: #F6F5F3;
@@ -175,3 +175,47 @@
 .app-root:wide .metric-label { -fx-font-size: 17px; }
 .app-root:wide .metric-card { -fx-padding: 23 26; }
 .app-root:wide .dashboard .muted { -fx-font-size: 14px; }
+
+/* Premium refinement v2 — shared native controls, compact dashboard rhythm. */
+.app-root { -sf-danger: #9B3444; -sf-in: #536810; -sf-out: #7657A5; }
+.app-root.dark { -sf-danger: #F0A4AB; -sf-in: #E3EF79; -sf-out: #BEA7E4; }
+.header, .app-root:wide .header, .app-root:short .header, .app-root:wide:short .header { -fx-padding: 12 20 8 20; }
+.brand, .app-root:wide .brand { -fx-font-size: 23px; }
+.page-title.label, .app-root:wide .page-title { -fx-font-size: 21px; }
+.section-title, .app-root:wide .section-title { -fx-font-size: 17px; }
+.surface-card, .dashboard .surface-card, .app-root:wide .dashboard .surface-card { -fx-padding: 16; -fx-background-radius: 12; -fx-border-radius: 12; }
+.metric-card, .app-root:wide .metric-card, .app-root:short .metric-card { -fx-padding: 14 16; -fx-background-radius: 12; -fx-border-radius: 12; }
+.metric-label, .app-root:wide .metric-label { -fx-font-size: 13px; }
+.metric-value, .app-root:wide .metric-value { -fx-font-size: 28px; }
+.compact .metric-value, .app-root:short .metric-value { -fx-font-size: 24px; }
+.label.alert-value { -fx-text-fill: -sf-danger; }
+.icon-rail, .app-root:wide .icon-rail, .app-root:wide:short .icon-rail { -fx-pref-width: 74; -fx-spacing: 8; -fx-padding: 18 0 14; }
+.rail-button, .app-root:wide .rail-button { -fx-pref-height: 42; -fx-min-height: 42; -fx-max-width: 42; }
+.app-root:short .icon-rail, .app-root:wide:short .icon-rail { -fx-spacing: 5; }
+.app-root:short .rail-button, .app-root:wide:short .rail-button { -fx-pref-height: 38; -fx-min-height: 38; }
+.header .status-pill, .date-pill, .app-root:wide .header .status-pill, .app-root:wide .date-pill { -fx-font-size: 12px; -fx-padding: 7 12; }
+.data-row, #alertsList .data-row, #recentList .data-row, #legend .data-row, .app-root:wide #alertsList .data-row, .app-root:wide #recentList .data-row, .app-root:wide #legend .data-row { -fx-min-height: 34; -fx-padding: 5 0; }
+.app-root:short #alertsList .data-row, .app-root:short #recentList .data-row { -fx-min-height: 30; -fx-padding: 3 0; }
+.dashboard .muted, .app-root:wide .dashboard .muted { -fx-font-size: 12px; }
+.app-root:wide .dashboard { -fx-font-size: 13px; }
+.measure, .app-root:wide .measure { -fx-font-size: 14px; -fx-font-weight: bold; }
+.grid-line { -fx-stroke-dash-array: 3 5; -fx-opacity: .72; }
+.curve0, .curve1 { -fx-stroke-width: 2; }
+.area0, .area1 { -fx-opacity: .24; }
+.point0 { -fx-fill: -sf-accent; -fx-stroke: -sf-surface; -fx-stroke-width: 1; }
+.point1 { -fx-fill: -sf-plum; -fx-stroke: -sf-surface; -fx-stroke-width: 1; }
+.form-field, .combo-box { -fx-background-radius: 8; -fx-border-radius: 8; -fx-min-height: 36; }
+.primary-button, .secondary-button { -fx-min-height: 36; -fx-padding: 8 14; -fx-background-radius: 8; -fx-border-radius: 8; }
+.table-view { -fx-background-radius: 8; -fx-border-radius: 8; -fx-fixed-cell-size: 34; }
+.table-view .column-header, .table-view .column-header-background, .table-view .filler { -fx-pref-height: 34; }
+.table-cell { -fx-padding: 6 9; -fx-alignment: CENTER_LEFT; }
+.table-row-cell:filled:selected .table-cell { -fx-text-fill: -sf-text; }
+.button:focused, .toggle-button:focused, .combo-box:focused, .table-view:focused { -fx-border-color: -sf-accent; -fx-border-width: 1; }
+.button:disabled, .toggle-button:disabled { -fx-opacity: .55; }
+.scroll-bar { -fx-background-color: transparent; }
+.scroll-bar .track { -fx-background-color: transparent; }
+.scroll-bar .thumb { -fx-background-color: -sf-line; -fx-background-radius: 6; }
+.scroll-bar .increment-button, .scroll-bar .decrement-button { -fx-background-color: transparent; }
+.text-input { -fx-highlight-fill: -sf-selected; -fx-highlight-text-fill: -sf-text; }
+.login-intro .heading { -fx-font-size: 30px; }
+.login-form { -fx-padding: 26; }
