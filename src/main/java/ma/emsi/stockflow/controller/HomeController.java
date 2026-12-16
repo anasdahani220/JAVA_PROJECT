@@ -19,7 +19,7 @@ public final class HomeController {
     private LogoutAction onLogout;
 
     public void configureSession(String name, LogoutAction action) {
-        sessionLabel.setText(name + " · Démo");
+        sessionLabel.setTooltip(new javafx.scene.control.Tooltip(name + " · Démo"));
         this.onLogout = action;
     }
 
@@ -35,9 +35,9 @@ public final class HomeController {
     @FXML private ToggleGroup navigation;
     @FXML private ToggleButton dashboardButton;
     @FXML private ToggleButton themeButton;
-    @FXML private Label sectionLabel;
+    @FXML private Label dateLabel;
     @FXML private Label pageTitle;
-    @FXML private Label pageDescription;
+
     private final CatalogService catalog = CatalogService.demo();
     @FXML private DashboardController dashboardViewController;
     @FXML private CatalogController catalogViewController;
@@ -55,6 +55,17 @@ public final class HomeController {
 
     @FXML
     private void initialize() {
+        root.widthProperty().addListener((obs, old, width) ->
+                root.pseudoClassStateChanged(javafx.css.PseudoClass.getPseudoClass("wide"), width.doubleValue() >= 1300));
+        root.heightProperty().addListener((obs, old, height) -> {
+            dashboardViewController.resize(height.doubleValue());
+            root.pseudoClassStateChanged(javafx.css.PseudoClass.getPseudoClass("short"), height.doubleValue() < 780);
+        });
+        dateLabel.visibleProperty().bind(root.widthProperty().greaterThan(870));
+        dateLabel.managedProperty().bind(dateLabel.visibleProperty());
+        sessionError.managedProperty().bind(sessionError.textProperty().isNotEmpty());
+        themeButton.setTooltip(new javafx.scene.control.Tooltip());
+        themeButton.getTooltip().textProperty().bind(themeButton.textProperty());
         catalogViewController.configure(catalog);
         suppliersViewController.configure(catalog);
         movementsViewController.configure(catalog);
@@ -95,30 +106,15 @@ public final class HomeController {
         if (catalogPage) catalogViewController.showCategories(page.equals("Catégories"));
         workspaceScroll.setVvalue(0);
         pageTitle.setText(page);
-        sectionLabel.setText(page.equals("Tableau de bord") ? "Inventaire" : page);
-        String description = switch (page) {
-            case "Tableau de bord" -> "Vue globale de votre inventaire";
-            case "Produits" -> "Consulter et gérer le catalogue";
-            case "Catégories" -> "Organiser les familles de produits";
-            case "Fournisseurs" -> "Gérer les partenaires et leurs coordonnées";
-            case "Mouvements" -> "Suivre les entrées et sorties de stock";
-            case "Alertes" -> "Identifier les stocks à réapprovisionner";
-            case "Rapports" -> "Consulter et exporter les données";
-            default -> "Gérer les comptes et les accès";
-        };
-        pageDescription.setText(description);
-        contentTitle.setText(page.equals("Tableau de bord") ? "Bienvenue dans StockFlow" : page);
-        contentDescription.setText(page.equals("Tableau de bord")
-                ? "Sélectionnez un module dans le menu pour découvrir votre espace de travail."
-                : "Ce module sera disponible lors d’une prochaine étape.");
+        dateLabel.setText(java.time.LocalDate.now().format(
+                java.time.format.DateTimeFormatter.ofPattern("d MMMM yyyy", java.util.Locale.FRANCE)));
+        contentTitle.setText(page);
+        contentDescription.setText("Ce module sera disponible lors d’une prochaine étape.");
     }
 
-    @FXML private void openProducts() { selectPage("Produits"); }
-    @FXML private void openMovements() { selectPage("Mouvements"); }
-    @FXML private void openAlerts() { selectPage("Alertes"); }
-    private void selectPage(String page) {
-        navigation.getToggles().stream().filter(t -> ((ToggleButton)t).getText().equals(page))
-                .findFirst().ifPresent(navigation::selectToggle);
+    public void setDark(boolean dark) {
+        themeButton.setSelected(dark);
+        changeTheme();
     }
 
     @FXML

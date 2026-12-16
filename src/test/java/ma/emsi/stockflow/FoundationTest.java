@@ -35,6 +35,13 @@ class FoundationTest {
             assertEquals("Tableau de bord", title.getText());
             assertEquals("7", ((Label) root.lookup("#productCount")).getText());
             assertEquals("253", ((Label) root.lookup("#totalUnits")).getText());
+            ToggleButton measure = (ToggleButton) root.lookup("#measure");
+            assertEquals("7\nréférences", measure.getText());
+            measure.fire();
+            assertEquals("253\nunités", measure.getText());
+            measure.fire();
+            assertEquals(4, root.lookupAll(".metric-card").size());
+            assertEquals(8, dashboard.getToggleGroup().getToggles().size());
             products.fire();
             assertEquals("Produits", title.getText());
             products.fire();

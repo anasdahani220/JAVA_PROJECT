@@ -11,6 +11,7 @@ import java.util.Objects;
 
 public final class ScreenNavigator {
     private final Stage stage;
+    private boolean dark = true;
 
     public ScreenNavigator(Stage stage) {
         this.stage = Objects.requireNonNull(stage);
@@ -20,6 +21,14 @@ public final class ScreenNavigator {
         FXMLLoader loader = loader("login");
         Parent root = loader.load();
         LoginController controller = loader.getController();
+        javafx.scene.control.ToggleButton theme = (javafx.scene.control.ToggleButton) loader.getNamespace().get("themeButton");
+        theme.setSelected(dark);
+        if (dark) root.getStyleClass().add("dark");
+        theme.selectedProperty().addListener((obs, old, selected) -> {
+            dark = selected;
+            if (selected) root.getStyleClass().add("dark");
+            else root.getStyleClass().remove("dark");
+        });
         controller.setOnLogin(this::showHome);
         display(root);
     }
@@ -28,7 +37,11 @@ public final class ScreenNavigator {
         FXMLLoader loader = loader("home");
         Parent root = loader.load();
         HomeController controller = loader.getController();
-        controller.configureSession(name, this::showLogin);
+        controller.setDark(dark);
+        controller.configureSession(name, () -> {
+            dark = root.getStyleClass().contains("dark");
+            showLogin();
+        });
         display(root);
     }
 

@@ -126,8 +126,6 @@ public final class CatalogController {
         catch (IllegalArgumentException ex) { categoryMessage.setText(ex.getMessage()); }
     }
     private boolean confirm(String message) {
-        Alert alert = new Alert(Alert.AlertType.CONFIRMATION, message, ButtonType.CANCEL, ButtonType.OK);
-        alert.setTitle("Confirmation"); alert.setHeaderText(null);
-        return alert.showAndWait().orElse(ButtonType.CANCEL) == ButtonType.OK;
+        return Confirmation.delete(productTable, message);
     }
 }

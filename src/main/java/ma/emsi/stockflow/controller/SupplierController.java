@@ -81,9 +81,7 @@ public final class SupplierController {
     @FXML private void deleteSupplier() {
         Supplier s = supplierTable.getSelectionModel().getSelectedItem();
         if (s == null) { message.setText("Sélectionnez un fournisseur."); return; }
-        Alert alert = new Alert(Alert.AlertType.CONFIRMATION, "Supprimer "+s.name()+" ?", ButtonType.CANCEL, ButtonType.OK);
-        alert.setHeaderText(null);
-        if (alert.showAndWait().orElse(ButtonType.CANCEL) != ButtonType.OK) return;
+        if (!Confirmation.delete(supplierTable, "Supprimer " + s.name() + " ?")) return;
         try { catalog.suppliers().delete(s); newSupplier(); refresh(); message.setText("Fournisseur supprimé."); }
         catch (IllegalArgumentException ex) { message.setText(ex.getMessage()); }
     }
