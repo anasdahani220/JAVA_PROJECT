@@ -6,7 +6,7 @@
     <center>
         <HBox alignment="CENTER" spacing="32">
             <padding><Insets top="24" right="24" bottom="24" left="24"/></padding>
-            <VBox alignment="CENTER_LEFT" spacing="16" maxWidth="300" HBox.hgrow="ALWAYS">
+            <VBox alignment="CENTER_LEFT" spacing="16" maxWidth="340" styleClass="login-intro" HBox.hgrow="ALWAYS">
                 <HBox alignment="CENTER_LEFT" spacing="10">
                     <Label text="SF" styleClass="brand-mark"/>
                     <Label text="StockFlow" styleClass="brand"/>

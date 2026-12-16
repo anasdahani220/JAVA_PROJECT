@@ -6,6 +6,8 @@ import javafx.scene.chart.PieChart;
 import javafx.scene.chart.XYChart;
 import javafx.scene.control.Label;
 import javafx.scene.layout.VBox;
+import javafx.scene.layout.FlowPane;
+import javafx.scene.layout.TilePane;
 import ma.emsi.stockflow.model.DashboardData;
 import ma.emsi.stockflow.service.DashboardService;
 import java.time.LocalDate;
@@ -14,6 +16,9 @@ import java.text.NumberFormat;
 import java.util.Locale;
 
 public final class DashboardController {
+    @FXML private TilePane metrics;
+    @FXML private FlowPane chartRow, activityRow;
+    @FXML private VBox movementCard, categoryCard, alertCard, recentCard;
     @FXML private Label productCount;
     @FXML private Label totalUnits;
     @FXML private Label stockValue;
@@ -22,6 +27,30 @@ public final class DashboardController {
     @FXML private PieChart categoryChart;
     @FXML private VBox alertsList;
     @FXML private VBox recentList;
+
+    @FXML private void initialize() {
+        metrics.widthProperty().addListener((o,a,b) -> {
+            double w = b.doubleValue();
+            if (w > 0) {
+                int columns = w >= 640 ? 4 : 2;
+                metrics.setPrefTileWidth(Math.max(130, Math.floor((w - (columns - 1) * 10) / columns)));
+            }
+        });
+        chartRow.widthProperty().addListener((o,a,b) -> resizePair(b.doubleValue(), movementCard, categoryCard, 0.61));
+        activityRow.widthProperty().addListener((o,a,b) -> resizePair(b.doubleValue(), alertCard, recentCard, 0.5));
+    }
+
+    private void resizePair(double width, VBox left, VBox right, double ratio) {
+        if (width <= 0) return;
+        if (width < 620) {
+            left.setPrefWidth(width);
+            right.setPrefWidth(width);
+        } else {
+            double available = width - 12;
+            left.setPrefWidth(Math.floor(available * ratio));
+            right.setPrefWidth(Math.floor(available * (1 - ratio)));
+        }
+    }
 
     public void refresh(DashboardData data) {
         movementsChart.getData().clear();
