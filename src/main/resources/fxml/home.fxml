@@ -2,11 +2,12 @@
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
+<?import javafx.scene.shape.SVGPath?>
 <BorderPane xmlns:fx="http://javafx.com/fxml/1" fx:id="root" fx:controller="ma.emsi.stockflow.controller.HomeController" styleClass="app-root">
     <fx:define><ToggleGroup fx:id="navigation"/></fx:define>
     <left>
-        <VBox prefWidth="220" minWidth="200" spacing="6" styleClass="sidebar">
-            <padding><Insets top="24" right="14" bottom="20" left="14"/></padding>
+        <VBox prefWidth="188" minWidth="178" spacing="4" styleClass="sidebar">
+            <padding><Insets top="18" right="10" bottom="14" left="10"/></padding>
             <HBox alignment="CENTER_LEFT" spacing="10">
                 <Label text="SF" styleClass="brand-mark"/>
                 <VBox spacing="2">
@@ -14,18 +15,18 @@
                     <Label text="Gestion de stock" styleClass="muted"/>
                 </VBox>
             </HBox>
-            <Region prefHeight="22"/>
+            <Region prefHeight="14"/>
             <Label text="ESPACE DE TRAVAIL" styleClass="eyebrow"/>
-            <ToggleButton fx:id="dashboardButton" text="Tableau de bord" toggleGroup="$navigation" maxWidth="Infinity" styleClass="nav-button"/>
-            <ToggleButton fx:id="productsButton" text="Produits" toggleGroup="$navigation" maxWidth="Infinity" styleClass="nav-button"/>
-            <ToggleButton text="Catégories" toggleGroup="$navigation" maxWidth="Infinity" styleClass="nav-button"/>
-            <ToggleButton text="Fournisseurs" toggleGroup="$navigation" maxWidth="Infinity" styleClass="nav-button"/>
-            <ToggleButton fx:id="movementsButton" text="Mouvements" toggleGroup="$navigation" maxWidth="Infinity" styleClass="nav-button"/>
+            <ToggleButton fx:id="dashboardButton" text="Tableau de bord" toggleGroup="$navigation" maxWidth="Infinity" styleClass="nav-button"><graphic><SVGPath content="M2 2 H9 V9 H2 Z M13 2 H20 V9 H13 Z M2 13 H9 V20 H2 Z M13 13 H20 V20 H13 Z" styleClass="nav-icon"/></graphic></ToggleButton>
+            <ToggleButton fx:id="productsButton" text="Produits" toggleGroup="$navigation" maxWidth="Infinity" styleClass="nav-button"><graphic><SVGPath content="M2 6 L11 2 L20 6 V16 L11 20 L2 16 Z M2 6 L11 10 L20 6 M11 10 V20" styleClass="nav-icon"/></graphic></ToggleButton>
+            <ToggleButton text="Catégories" toggleGroup="$navigation" maxWidth="Infinity" styleClass="nav-button"><graphic><SVGPath content="M2 3 H9 V10 H2 Z M13 3 H20 V10 H13 Z M2 14 H9 V21 H2 Z M13 14 H20 V21 H13 Z" styleClass="nav-icon"/></graphic></ToggleButton>
+            <ToggleButton text="Fournisseurs" toggleGroup="$navigation" maxWidth="Infinity" styleClass="nav-button"><graphic><SVGPath content="M2 4 H13 V16 H2 Z M13 9 H17 L20 13 V16 H13 M5 16 A2 2 0 1 0 9 16 M15 16 A2 2 0 1 0 19 16" styleClass="nav-icon"/></graphic></ToggleButton>
+            <ToggleButton fx:id="movementsButton" text="Mouvements" toggleGroup="$navigation" maxWidth="Infinity" styleClass="nav-button"><graphic><SVGPath content="M2 6 H19 M15 2 L19 6 L15 10 M20 16 H3 M7 12 L3 16 L7 20" styleClass="nav-icon"/></graphic></ToggleButton>
             <Region prefHeight="12"/>
             <Label text="SUIVI" styleClass="eyebrow"/>
-            <ToggleButton text="Alertes" toggleGroup="$navigation" maxWidth="Infinity" styleClass="nav-button"/>
-            <ToggleButton text="Rapports" toggleGroup="$navigation" maxWidth="Infinity" styleClass="nav-button"/>
-            <ToggleButton text="Utilisateurs" toggleGroup="$navigation" maxWidth="Infinity" styleClass="nav-button"/>
+            <ToggleButton text="Alertes" toggleGroup="$navigation" maxWidth="Infinity" styleClass="nav-button"><graphic><SVGPath content="M11 2 L21 19 H1 Z M11 8 V13 M11 16 V17" styleClass="nav-icon"/></graphic></ToggleButton>
+            <ToggleButton text="Rapports" toggleGroup="$navigation" maxWidth="Infinity" styleClass="nav-button"><graphic><SVGPath content="M4 2 H14 L19 7 V21 H4 Z M14 2 V7 H19 M7 11 H16 M7 15 H16 M7 18 H13" styleClass="nav-icon"/></graphic></ToggleButton>
+            <ToggleButton text="Utilisateurs" toggleGroup="$navigation" maxWidth="Infinity" styleClass="nav-button"><graphic><SVGPath content="M15 7 A4 4 0 1 0 7 7 A4 4 0 1 0 15 7 M3 20 V18 Q3 12 11 12 Q19 12 19 18 V20" styleClass="nav-icon"/></graphic></ToggleButton>
             <Region VBox.vgrow="ALWAYS"/>
             <Separator/>
             <Label fx:id="sessionLabel" text="Session de démonstration" wrapText="true" styleClass="body-copy"/>
@@ -37,17 +38,17 @@
     <center>
         <VBox>
             <HBox alignment="CENTER_LEFT" spacing="12" styleClass="header">
-                <padding><Insets top="18" right="24" bottom="18" left="24"/></padding>
+                <padding><Insets top="12" right="20" bottom="12" left="20"/></padding>
                 <VBox spacing="4" HBox.hgrow="ALWAYS">
                     <Label fx:id="pageTitle" styleClass="page-title"/>
                     <Label fx:id="pageDescription" wrapText="true" styleClass="muted"/>
                 </VBox>
                 <ToggleButton fx:id="themeButton" text="Mode sombre" onAction="#changeTheme" styleClass="secondary-button"/>
             </HBox>
-            <ScrollPane fitToWidth="true" VBox.vgrow="ALWAYS" styleClass="workspace">
+            <ScrollPane fx:id="workspaceScroll" fitToWidth="true" VBox.vgrow="ALWAYS" styleClass="workspace">
                 <content>
-                    <VBox spacing="18">
-                        <padding><Insets top="28" right="28" bottom="28" left="28"/></padding>
+                    <VBox spacing="12">
+                        <padding><Insets top="16" right="20" bottom="20" left="20"/></padding>
                         <fx:include fx:id="dashboardView" source="dashboard.fxml"/>
                         <fx:include fx:id="catalogView" source="catalog.fxml"/>
                         <fx:include fx:id="suppliersView" source="suppliers.fxml"/>

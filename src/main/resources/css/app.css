@@ -1,13 +1,13 @@
 .app-root {
-    -sf-bg: #F7F3EC; -sf-surface: #FFFFFF; -sf-text: #1E1E1C;
-    -sf-muted: #625E55; -sf-line: #E3DDD2; -sf-accent: #7A5F33;
-    -sf-selected: #EAE1D1; -sf-hover: #F2EDE4;
-    -fx-background-color: -sf-bg; -fx-font-family: "System"; -fx-font-size: 14px;
+    -sf-bg: #F5F3EB; -sf-surface: #FFFDF8; -sf-text: #282720;
+    -sf-muted: #69675C; -sf-line: #E5E1D5; -sf-accent: #9C4B17;
+    -sf-selected: #FFE0BE; -sf-hover: #F2EBDD;
+    -fx-background-color: -sf-bg; -fx-font-family: "Segoe UI"; -fx-font-size: 13px;
 }
 .app-root.dark {
     -sf-bg: #1E1E1C; -sf-surface: #282825; -sf-text: #F7F3EC;
-    -sf-muted: #B9B5AA; -sf-line: #45443E; -sf-accent: #D8CBB3;
-    -sf-selected: #454039; -sf-hover: #36352F;
+    -sf-muted: #B9B5AA; -sf-line: #45443E; -sf-accent: #FFB77A;
+    -sf-selected: #59412D; -sf-hover: #36352F;
 }
 .sidebar { -fx-background-color: -sf-surface; -fx-border-color: transparent -sf-line transparent transparent; }
 .header { -fx-background-color: -sf-surface; -fx-border-color: transparent transparent -sf-line transparent; }
@@ -61,3 +61,48 @@
 .combo-box { -fx-background-color: -sf-surface; -fx-border-color: -sf-line; -fx-border-radius: 6px; }
 .combo-box .list-cell, .combo-box-popup .list-cell { -fx-background-color: -sf-surface; -fx-text-fill: -sf-text; }
 .combo-box-popup .list-cell:hover { -fx-background-color: -sf-selected; }
+
+/* Direction visuelle : ivoire, mandarine et citron. */
+.brand-mark { -fx-background-color: #FF9850; -fx-text-fill: #302013; -fx-padding: 9px; }
+.brand { -fx-font-size: 19px; }
+.sidebar { -fx-background-color: -sf-bg; }
+.header { -fx-background-color: -sf-bg; }
+.nav-button { -fx-padding: 8px 9px; -fx-graphic-text-gap: 9px; -fx-font-size: 12px; }
+.nav-icon, .metric-icon { -fx-fill: transparent; -fx-stroke: -sf-text; -fx-stroke-width: 1.5; -fx-stroke-line-cap: round; -fx-stroke-line-join: round; }
+.nav-button:selected .nav-icon { -fx-stroke: -sf-accent; }
+.page-title { -fx-font-size: 21px; }
+.surface-card { -fx-padding: 15px; -fx-background-radius: 10px; -fx-border-radius: 10px; }
+.section-title { -fx-font-size: 15px; }
+.body-copy { -fx-font-size: 13px; }
+.metric-card { -fx-padding: 12px; -fx-background-radius: 10px; -fx-border-radius: 10px; }
+.metric-orange { -fx-background-color: #FF9A52; -fx-border-color: #F28B43; }
+.metric-yellow { -fx-background-color: #F9EE8B; -fx-border-color: #EBDE77; }
+.metric-orange .metric-value, .metric-yellow .metric-value,
+.metric-orange .metric-label, .metric-yellow .metric-label,
+.metric-orange .metric-note, .metric-yellow .metric-note { -fx-text-fill: #30271B; }
+.metric-orange .metric-icon, .metric-yellow .metric-icon { -fx-stroke: #49351F; }
+.metric-value { -fx-font-size: 22px; }
+.metric-label { -fx-text-fill: -sf-text; -fx-font-weight: bold; -fx-font-size: 12px; }
+.metric-note { -fx-text-fill: -sf-muted; -fx-font-size: 11px; }
+.primary-button { -fx-background-color: #FF9850; -fx-text-fill: #302013; -fx-padding: 9px 14px; }
+.primary-button:hover { -fx-background-color: #FFAC72; }
+.secondary-button { -fx-padding: 8px 12px; }
+.form-field { -fx-padding: 7px 9px; }
+.table-view .column-header-background, .table-view .column-header, .table-view .filler { -fx-background-color: -sf-hover; }
+.table-cell { -fx-padding: 5px 8px; }
+.table-row-cell { -fx-cell-size: 32px; }
+.table-row-cell:hover { -fx-background-color: -sf-hover; }
+.table-row-cell:selected { -fx-background-color: -sf-selected; }
+.alert-line { -fx-padding: 6px 8px; }
+.activity-line { -fx-padding: 5px 2px; }
+.chart { -fx-padding: 2px; }
+.chart-legend { -fx-padding: 3px; }
+.default-color0.chart-bar { -fx-bar-fill: #F69B52; -fx-background-radius: 4px 4px 0 0; }
+.default-color1.chart-bar { -fx-bar-fill: #B0BDA5; -fx-background-radius: 4px 4px 0 0; }
+.default-color0.chart-pie { -fx-pie-color: #F69B52; }
+.default-color1.chart-pie { -fx-pie-color: #E8D66D; }
+.default-color2.chart-pie { -fx-pie-color: #91A78D; }
+.default-color0.chart-bar .chart-legend-item-symbol { -fx-background-color: #F69B52; }
+.default-color1.chart-bar .chart-legend-item-symbol { -fx-background-color: #B0BDA5; }
+.login-intro { -fx-background-color: #F9EE8B; -fx-background-radius: 14px; -fx-padding: 30px; }
+.login-intro .heading, .login-intro .brand, .login-intro .body-copy { -fx-text-fill: #30271B; }

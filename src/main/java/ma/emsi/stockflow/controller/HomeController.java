@@ -4,6 +4,7 @@ import javafx.fxml.FXML;
 import ma.emsi.stockflow.service.CatalogService;
 import java.io.IOException;
 import javafx.scene.control.Label;
+import javafx.scene.control.ScrollPane;
 import javafx.scene.control.ToggleButton;
 import javafx.scene.control.ToggleGroup;
 import javafx.scene.layout.BorderPane;
@@ -30,6 +31,7 @@ public final class HomeController {
     }
 
     @FXML private BorderPane root;
+    @FXML private ScrollPane workspaceScroll;
     @FXML private ToggleGroup navigation;
     @FXML private ToggleButton dashboardButton;
     @FXML private ToggleButton themeButton;
@@ -90,6 +92,7 @@ public final class HomeController {
         placeholderView.setManaged(!dashboard && !catalogPage && !suppliersPage && !movementsPage && !reportsPage);
         if (dashboard) dashboardViewController.refresh(catalog.snapshot());
         if (catalogPage) catalogViewController.showCategories(page.equals("Catégories"));
+        workspaceScroll.setVvalue(0);
         pageTitle.setText(page);
         String description = switch (page) {
             case "Tableau de bord" -> "Vue globale de votre inventaire";
